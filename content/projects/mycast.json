@@ -1,0 +1,67 @@
+{
+  "slug": "mycast",
+  "order": 3,
+  "title": "MyCast",
+  "icon": "headphones",
+  "period": { "en": "Nov 2026", "uk": "листопад 2026" },
+  "status": { "en": "Prototype · configurator is live", "uk": "Прототип · конфігуратор працює" },
+  "statusKind": "beta",
+  "tagline": {
+    "en": "A daily podcast only about what interests you",
+    "uk": "Щоденний подкаст лише про те, що вам цікаво"
+  },
+  "summary": {
+    "en": "A pilot product inside FactoryOS. A listener sets topics, sources, voice and schedule; agents will gather, write and voice the episode. The configurator is live; real episodes are the next stage.",
+    "uk": "Пілотний продукт у FactoryOS. Слухач задає теми, джерела, голос і розклад; агенти зберуть, напишуть і озвучать випуск. Конфігуратор уже працює; справжні випуски — наступний етап."
+  },
+  "links": [
+    { "kind": "site", "label": { "en": "Website", "uk": "Сайт" }, "url": "https://mycast.pro" }
+  ],
+  "stack": ["HTML", "JavaScript (UMD)", "Node tests", "GitHub Actions", "FactoryOS agents", "TTS"],
+  "facts": [
+    { "value": "10 / 93", "label": { "en": "categories / topics", "uk": "категорій / тем" } },
+    { "value": "20", "label": { "en": "sources per listener", "uk": "джерел на слухача" } },
+    { "value": "14", "label": { "en": "deterministic tests", "uk": "детермінованих тестів" } },
+    { "value": "3", "label": { "en": "languages: UK, RU, EN", "uk": "мови: UK, RU, EN" } }
+  ],
+  "images": {
+    "cover": { "en": "MyCast configurator in a browser window", "uk": "Конфігуратор MyCast у вікні браузера" },
+    "scheme": { "en": "What works in MyCast now and what comes next", "uk": "Що працює в MyCast зараз і що буде далі" }
+  },
+  "sections": [
+    {
+      "title": { "en": "The idea", "uk": "Ідея" },
+      "body": {
+        "en": "Instead of scrolling feeds, a listener gets one short episode a day about the topics, people and channels they chose.\n\nThe page is an honest prototype: it builds the listener's profile and shows how MyCast will work, but real episodes are not generated or sent yet.",
+        "uk": "Замість гортання стрічок слухач отримує один короткий випуск на день про теми, людей і канали, які сам обрав.\n\nСторінка — чесний прототип: вона збирає профіль слухача й показує, як працюватиме MyCast, але справжні випуски ще не генеруються й нікуди не надсилаються."
+      }
+    },
+    {
+      "title": { "en": "What the configurator does", "uk": "Що вміє конфігуратор" },
+      "items": {
+        "en": [
+          "10 categories and 93 topics in three languages.",
+          "A region and a watch list of up to 20 sources: YouTube, X, Telegram, Instagram, TikTok, Facebook and websites.",
+          "A narrator or two hosts, every day or on chosen days, from 1 to 30 minutes.",
+          "A profile that moves through draft → preview ready → reviewed → approved.",
+          "A share link that carries the settings, so a friend can open the same podcast."
+        ],
+        "uk": [
+          "10 категорій і 93 теми трьома мовами.",
+          "Регіон і список стеження до 20 джерел: YouTube, X, Telegram, Instagram, TikTok, Facebook і сайти.",
+          "Диктор або двоє ведучих, щодня чи в обрані дні, від 1 до 30 хвилин.",
+          "Профіль проходить стани чернетка → прев'ю готове → переглянуто → затверджено.",
+          "Посилання для поширення несе налаштування, тож друг відкриє той самий подкаст."
+        ]
+      }
+    },
+    {
+      "title": { "en": "Next stage", "uk": "Наступний етап" },
+      "image": "scheme",
+      "body": {
+        "en": "Five FactoryOS agents (Scout, Researcher, Editor, Voice and Sender) will collect material, check facts, write the script, voice it and deliver it to Telegram.\n\nBefore a wide launch, a usage meter will show what one minute of synthesised audio costs and switch to a fallback voice model when the quota runs out.",
+        "uk": "П'ять агентів FactoryOS (Scout, Researcher, Editor, Voice і Sender) зберуть матеріал, перевірять факти, напишуть сценарій, озвучать його й доставлять у Telegram.\n\nПеред широким запуском лічильник покаже, скільки коштує хвилина синтезованого аудіо, і перемкне на запасну голосову модель, коли закінчиться квота."
+      }
+    }
+  ]
+}

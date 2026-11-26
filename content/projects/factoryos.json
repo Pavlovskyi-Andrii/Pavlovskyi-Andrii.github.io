@@ -1,0 +1,100 @@
+{
+  "slug": "factoryos",
+  "order": 2,
+  "title": "FactoryOS",
+  "icon": "bot",
+  "period": { "en": "Oct 2026 – now", "uk": "з жовтня 2026" },
+  "status": { "en": "In active development · v5.19", "uk": "Активна розробка · v5.19" },
+  "statusKind": "dev",
+  "tagline": {
+    "en": "An operating system for an AI team: agents do the work, a person approves",
+    "uk": "Операційна система для AI-команди: агенти працюють, людина затверджує"
+  },
+  "summary": {
+    "en": "My own platform where AI workers take a job from brief to publication: research, script, voice, quality check. Nothing goes out without the owner's approval.",
+    "uk": "Моя власна платформа, де AI-воркери ведуть задачу від брифу до публікації: дослідження, сценарій, озвучка, перевірка якості. Без схвалення власника нічого не виходить назовні."
+  },
+  "links": [
+    { "kind": "site", "label": { "en": "Live app", "uk": "Робоча версія" }, "url": "https://blackboxlab-factoryos.onrender.com" },
+    { "kind": "repo", "label": { "en": "Source code", "uk": "Код" }, "url": "https://github.com/Pavlovskyi-Andrii/blackboxlab-factoryos" }
+  ],
+  "stack": ["Python", "JavaScript", "MCP", "ChatGPT · Claude · Gemini", "Google Sheets API", "Render", "AWS EC2", "GitHub Actions"],
+  "facts": [
+    { "value": "1,100+", "label": { "en": "commits since 18 Oct 2026", "uk": "комітів з 18 жовтня 2026" } },
+    { "value": "12", "label": { "en": "AI workers", "uk": "AI-воркерів" } },
+    { "value": "8", "label": { "en": "pipeline stages", "uk": "етапів конвеєра" } },
+    { "value": "3", "label": { "en": "interface languages", "uk": "мови інтерфейсу" } }
+  ],
+  "images": {
+    "cover": { "en": "FactoryOS pipeline from brief to publication", "uk": "Конвеєр FactoryOS від брифу до публікації" },
+    "scheme": { "en": "FactoryOS architecture in four layers", "uk": "Архітектура FactoryOS у чотири шари" }
+  },
+  "sections": [
+    {
+      "title": { "en": "What it is", "uk": "Що це" },
+      "body": {
+        "en": "FactoryOS is a control room for a team of AI workers: Scout, Researcher, Hook Writer, Scriptwriter, Voice, Render, QA and a Factory Supervisor. The owner creates a job, the agents pass it to each other, and the result waits for a person to press Approve & Publish.\n\nThe interface works in English, Ukrainian and Russian.",
+        "uk": "FactoryOS — це пульт керування командою AI-воркерів: Scout, Researcher, Hook Writer, Scriptwriter, Voice, Render, QA і Factory Supervisor. Власник створює задачу, агенти передають її одне одному, а результат чекає, поки людина натисне Approve & Publish.\n\nІнтерфейс працює англійською, українською та російською."
+      }
+    },
+    {
+      "title": { "en": "How a job moves", "uk": "Як рухається задача" },
+      "items": {
+        "en": [
+          "Brief: a new job with format, language and presenter style.",
+          "Research: Scout and Researcher find the topic and the facts.",
+          "Script: Hook Writer and Scriptwriter write the hook and the script.",
+          "Voice and video: narration, editing and captions (in development).",
+          "Quality check: the QA agent reviews the result before a person sees it.",
+          "Human approval: the owner reviews and presses Approve & Publish.",
+          "Publishing: only after approval, with a permanent record of who approved.",
+          "Analytics loop: retention and CTR flow back to the agents (planned)."
+        ],
+        "uk": [
+          "Бриф: нова задача з форматом, мовою та стилем ведучого.",
+          "Дослідження: Scout і Researcher знаходять тему й факти.",
+          "Сценарій: Hook Writer і Scriptwriter пишуть хук і сценарій.",
+          "Озвучка й відео: голос, монтаж, субтитри (в розробці).",
+          "Контроль якості: QA-агент перевіряє результат до того, як його побачить людина.",
+          "Затвердження людиною: власник переглядає й тисне Approve & Publish.",
+          "Публікація: лише після затвердження, з незмінним записом, хто затвердив.",
+          "Цикл аналітики: утримання й CTR повертаються агентам (заплановано)."
+        ]
+      }
+    },
+    {
+      "title": { "en": "Architecture", "uk": "Архітектура" },
+      "image": "scheme",
+      "body": {
+        "en": "Models connect through MCP, each in its own lane. Agents hand work to each other through handoffs and a shared event log. Surfer, a browser agent of my own, works only on allowed sites, keeps logins in a vault and asks the owner before risky steps.\n\nMVP Builder runs product pilots such as MyCast. An autopilot on AWS EC2 builds tasks from the roadmap, and GitHub Actions tests every pull request.",
+        "uk": "Моделі підключаються через MCP, кожна у своїй смузі. Агенти передають роботу через handoffs і спільний журнал подій. Surfer, мій власний браузерний агент, працює лише на дозволених сайтах, тримає логіни в сховищі й питає власника перед ризикованими кроками.\n\nMVP Builder запускає пілоти продуктів, як-от MyCast. Автопілот на AWS EC2 бере задачі з роадмапу й будує їх, а GitHub Actions тестує кожен pull request."
+      }
+    },
+    {
+      "title": { "en": "Guardrails", "uk": "Запобіжники" },
+      "items": {
+        "en": [
+          "A person approves every publication.",
+          "Budget limits: no extra spending without approval.",
+          "Payments, deletions and messages to people need the owner's confirmation.",
+          "Agents work only on allowed sites.",
+          "Agent actions are written to an event log."
+        ],
+        "uk": [
+          "Людина затверджує кожну публікацію.",
+          "Ліміт бюджету: жодних додаткових витрат без схвалення.",
+          "Платежі, видалення й повідомлення людям — лише з підтвердженням власника.",
+          "Агенти працюють тільки на дозволених сайтах.",
+          "Дії агентів записуються в журнал подій."
+        ]
+      }
+    },
+    {
+      "title": { "en": "What's next", "uk": "Що далі" },
+      "body": {
+        "en": "The voice provider adapter and the AI Media Finisher are in progress. The video adapter and the analytics learning loop come next.",
+        "uk": "Адаптер голосового провайдера та AI Media Finisher зараз у роботі. Далі — адаптер відео й цикл навчання на аналітиці."
+      }
+    }
+  ]
+}

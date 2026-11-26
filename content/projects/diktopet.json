@@ -1,0 +1,177 @@
+{
+  "slug": "diktopet",
+  "order": 1,
+  "title": "DiktoPet",
+  "icon": "mic",
+  "period": {
+    "en": "Oct – Nov 2026",
+    "uk": "жовтень – листопад 2026"
+  },
+  "status": {
+    "en": "Windows: released · macOS: beta",
+    "uk": "Windows: реліз · macOS: бета"
+  },
+  "statusKind": "live",
+  "tagline": {
+    "en": "Local voice dictation with a desktop pet, for Windows and macOS",
+    "uk": "Локальна голосова диктовка з питомцем на робочому столі, для Windows і macOS"
+  },
+  "summary": {
+    "en": "A clean-room recreation of the desktop pet and dictation from Aqua Voice. Speech is recognised on the computer with whisper.cpp: no cloud, no account.",
+    "uk": "Clean-room відтворення десктоп-питомця й диктовки з Aqua Voice. Мова розпізнається прямо на комп'ютері через whisper.cpp: без хмари й акаунта."
+  },
+  "links": [
+    {
+      "kind": "site",
+      "label": {
+        "en": "Website",
+        "uk": "Сайт"
+      },
+      "url": "https://pavlovskyi-andrii.github.io/dikto-pet/"
+    },
+    {
+      "kind": "repo",
+      "label": {
+        "en": "GitHub",
+        "uk": "GitHub"
+      },
+      "url": "https://github.com/Pavlovskyi-Andrii/dikto-pet"
+    },
+    {
+      "kind": "releases",
+      "label": {
+        "en": "Downloads",
+        "uk": "Завантаження"
+      },
+      "url": "https://github.com/Pavlovskyi-Andrii/dikto-pet/releases"
+    }
+  ],
+  "stack": [
+    "Electron",
+    "JavaScript",
+    "whisper.cpp",
+    "uiohook-napi",
+    "koffi",
+    "sherpa-onnx (Piper)",
+    "GitHub Actions"
+  ],
+  "facts": [
+    {
+      "value": "v0.4.2",
+      "label": {
+        "en": "current version",
+        "uk": "поточна версія"
+      }
+    },
+    {
+      "value": "98",
+      "label": {
+        "en": "automated tests",
+        "uk": "автотестів"
+      }
+    },
+    {
+      "value": "2–3 s",
+      "label": {
+        "en": "per 5-second phrase on an 8-core CPU",
+        "uk": "на 5-секундну фразу на 8-ядерному CPU"
+      }
+    },
+    {
+      "value": "20",
+      "label": {
+        "en": "original pets",
+        "uk": "власних питомців"
+      }
+    }
+  ],
+  "images": {
+    "cover": {
+      "en": "DiktoPet landing page in a browser window",
+      "uk": "Лендинг DiktoPet у вікні браузера"
+    },
+    "scheme": {
+      "en": "How DiktoPet was built and how dictation works",
+      "uk": "Як зроблено DiktoPet і як працює диктовка"
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "en": "Why it exists",
+        "uk": "Навіщо це"
+      },
+      "body": {
+        "en": "The Windows app of Aqua Voice keeps a small pet on the desktop while you dictate. I studied how the original behaves (features, hotkey model, settings, pet states) and rebuilt it from zero.\n\nThe voice never leaves the computer: recognition runs locally, and the app needs no account or subscription.",
+        "uk": "У Windows-застосунку Aqua Voice на робочому столі живе маленький питомець, поки ти диктуєш. Я розібрав, як поводиться оригінал (функції, модель хоткеїв, налаштування, стани питомця), і зібрав усе з нуля.\n\nГолос не покидає комп'ютер: розпізнавання працює локально, акаунт і підписка не потрібні."
+      }
+    },
+    {
+      "title": {
+        "en": "How dictation works",
+        "uk": "Як працює диктовка"
+      },
+      "image": "scheme",
+      "items": {
+        "en": [
+          "Hold Right Ctrl (Right Option on a Mac) and speak. Double-tap for hands-free mode; Esc cancels.",
+          "An AudioWorklet records 16 kHz audio while the key is held.",
+          "A local whisper.cpp server on the loopback interface turns speech into text.",
+          "Rule-based post-processing applies the dictionary, auto-replacements and voice commands such as “new line”.",
+          "The text is pasted where the cursor is, and the previous clipboard is restored."
+        ],
+        "uk": [
+          "Утримай Right Ctrl (на Mac — Right Option) і говори. Подвійне натискання вмикає режим без рук, Esc скасовує.",
+          "AudioWorklet записує звук 16 кГц, поки клавіша натиснута.",
+          "Локальний whisper.cpp-сервер на loopback-інтерфейсі перетворює мову на текст.",
+          "Пост-обробка за правилами: словник, автозаміни й голосові команди на кшталт «новий рядок».",
+          "Текст вставляється туди, де стоїть курсор, а попередній вміст буфера обміну відновлюється."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "What I built around it",
+        "uk": "Що я зробив навколо"
+      },
+      "items": {
+        "en": [
+          "A pet engine kept apart from Electron: a finite state machine, an animation player and timers, all covered by tests.",
+          "20 original pets drawn in code. Click one for a pomodoro timer; dictated words feed it and raise its level; it can be thrown around the screen.",
+          "Read-aloud of any selected text with offline Piper voices, at 0.5× to 3× speed.",
+          "Searchable history with playback and re-transcription by another model; a model picker from base to large-v3-turbo.",
+          "Windows installers (NSIS and portable) and a DMG for Apple Silicon, built by GitHub Actions.",
+          "A landing page in Russian and English, with light and dark themes."
+        ],
+        "uk": [
+          "Рушій питомця окремо від Electron: скінченний автомат, програвач анімацій і таймери, усе покрито тестами.",
+          "20 власних питомців, намальованих кодом. Клік — помідор-таймер; надиктовані слова годують питомця й піднімають рівень; його можна кидати по екрану.",
+          "Читання вголос будь-якого виділеного тексту офлайн-голосами Piper, швидкість від 0.5× до 3×.",
+          "Історія з пошуком, прослуховуванням і повторним розпізнаванням іншою моделлю; вибір моделі від base до large-v3-turbo.",
+          "Інсталятори для Windows (NSIS і portable) та DMG для Apple Silicon, які збирає GitHub Actions.",
+          "Лендинг російською та англійською зі світлою й темною темами."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Clean-room rules",
+        "uk": "Правила clean-room"
+      },
+      "body": {
+        "en": "Only behaviour is repeated. No code, art, fonts, sounds, keys, backend calls or unlock logic from the original; all art is my own. The reference build stays on my machine and never goes into the repository.",
+        "uk": "Повторюється лише поведінка. Жодного коду, арту, шрифтів, звуків, ключів, бекенд-викликів чи логіки розблокування з оригіналу; весь арт — мій. Еталонна збірка лишається на моїй машині й ніколи не потрапляє в репозиторій."
+      }
+    },
+    {
+      "title": {
+        "en": "Status",
+        "uk": "Статус"
+      },
+      "body": {
+        "en": "Windows x64 is tested on real hardware. The Apple Silicon build comes out of CI but has not yet been checked on a real Mac, so it is marked beta.",
+        "uk": "Windows x64 перевірено на реальному залізі. Збірка для Apple Silicon виходить із CI, але ще не перевірялася на живому Mac, тому позначена як бета."
+      }
+    }
+  ]
+}

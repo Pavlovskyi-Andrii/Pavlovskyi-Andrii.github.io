@@ -1,0 +1,64 @@
+{
+  "role": { "en": "AI integration & automation engineer · DevOps", "uk": "Інженер з AI-інтеграцій та автоматизації · DevOps" },
+  "summary": {
+    "en": "AI integration and automation engineer with a DevOps background. I take a business process from idea to a working tool: AI agents with a human approval step, voice interfaces, integrations with Google Sheets, CRMs and APIs, and the cloud infrastructure and CI/CD that keep them running.",
+    "uk": "Інженер з AI-інтеграцій та автоматизації з бекграундом у DevOps. Доводжу бізнес-процес від ідеї до робочого інструмента: AI-агенти з кроком затвердження людиною, голосові інтерфейси, інтеграції з Google Таблицями, CRM та API, а також хмарна інфраструктура й CI/CD, на яких усе це працює."
+  },
+  "experience": [
+    {
+      "title": { "en": "AI integration & automation engineer", "uk": "Інженер з AI-інтеграцій та автоматизації" },
+      "org": { "en": "Independent · freelance", "uk": "Самостійна практика · фриланс" },
+      "period": { "en": "2025 – now", "uk": "2025 – дотепер" },
+      "items": {
+        "en": [
+          "**FactoryOS** — an AI content-production system: 12 AI workers, an 8-stage pipeline and a human approval gate; 1,100+ commits since October 2026.",
+          "**DiktoPet** — offline voice dictation for Windows and macOS (Electron, whisper.cpp) with CI release builds and 98 automated tests; a clean-room reconstruction of a commercial app's behaviour.",
+          "**MyCast** — a configurator for a personal daily podcast: 10 categories, 93 topics, 3 languages.",
+          "Stock reporting for a retailer with 30+ suppliers: a separate portal for each supplier, built on the API.",
+          "Payroll statement exports for an Uber partner company: less manual work and a lower risk of duplicate or incorrect payouts.",
+          "**Road to SUB5** — Garmin workouts synced into a Google Sheets training plan (Flask, SQLite, Render)."
+        ],
+        "uk": [
+          "**FactoryOS** — система виробництва контенту з AI: 12 AI-воркерів, конвеєр із 8 етапів і затвердження людиною; 1 100+ комітів з жовтня 2026.",
+          "**DiktoPet** — офлайн-диктовка голосом для Windows і macOS (Electron, whisper.cpp) зі збіркою релізів у CI та 98 автотестами; clean-room відтворення поведінки комерційної програми.",
+          "**MyCast** — конфігуратор персонального щоденного подкасту: 10 категорій, 93 теми, 3 мови.",
+          "Звітність по залишках для рітейлера з 30+ постачальниками: окремий портал для кожного постачальника через API.",
+          "Вивантаження платіжних відомостей для партнера Uber: менше ручної роботи й нижчий ризик подвійних або хибних виплат.",
+          "**Road to SUB5** — тренування з Garmin автоматично потрапляють у план у Google Таблиці (Flask, SQLite, Render)."
+        ]
+      }
+    },
+    {
+      "title": { "en": "DevOps engineer", "uk": "DevOps-інженер" },
+      "org": { "en": "Freelance · crypto infrastructure and automation projects", "uk": "Фриланс · інфраструктура й автоматизація крипто-проєктів" },
+      "period": { "en": "2024 – 2025", "uk": "2024 – 2025" },
+      "items": {
+        "en": [
+          "CI/CD pipelines with Jenkins and GitHub Actions; deployments with Docker, Docker Compose and Kubernetes (k3s).",
+          "AWS infrastructure as code with Terraform (state in S3) and configuration with Ansible; EKS projects with ArgoCD.",
+          "Monitoring with Grafana and Prometheus; secrets in HashiCorp Vault and GitHub encrypted secrets.",
+          "Networking: VPCs, public and private subnets, NAT gateways, network ACLs.",
+          "Blockchain node infrastructure across several cloud providers."
+        ],
+        "uk": [
+          "CI/CD-пайплайни на Jenkins і GitHub Actions; деплой через Docker, Docker Compose і Kubernetes (k3s).",
+          "Інфраструктура AWS як код на Terraform (стан у S3), конфігурація через Ansible; проєкти на EKS з ArgoCD.",
+          "Моніторинг на Grafana і Prometheus; секрети в HashiCorp Vault і GitHub encrypted secrets.",
+          "Мережі: VPC, публічні й приватні підмережі, NAT-шлюзи, network ACL.",
+          "Інфраструктура блокчейн-нод у кількох хмарних провайдерів."
+        ]
+      }
+    }
+  ],
+  "education": [
+    { "en": "**DanIT School** — intensive DevOps course", "uk": "**DanIT School** — інтенсивний курс DevOps" }
+  ],
+  "languages": [
+    { "en": "Ukrainian, Russian — fluent", "uk": "Українська, російська — вільно" },
+    { "en": "English — B1 (EF SET certificate, 2022)", "uk": "Англійська — B1 (сертифікат EF SET, 2022)" }
+  ],
+  "beyond": [
+    { "en": "Ironman 70.3 finisher — 5:47 (30 Aug 2025); half marathon personal best 1:47.", "uk": "Фінішер Ironman 70.3 — 5:47 (30.08.2025); особистий рекорд у напівмарафоні 1:47." },
+    { "en": "Hardware: embedded Linux, Raspberry Pi, soldering (DIP & SMD).", "uk": "Залізо: embedded Linux, Raspberry Pi, паяння (DIP і SMD)." }
+  ]
+}

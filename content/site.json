@@ -1,0 +1,285 @@
+{
+  "url": "https://pavlovskyi-andrii.github.io",
+  "github": "Pavlovskyi-Andrii",
+  "photo": "img/photo.jpg",
+  "initials": "AP",
+  "name": {
+    "en": "Andrii Pavlovskyi",
+    "uk": "Андрій Павловський"
+  },
+  "role": {
+    "en": "AI integration & automation engineer",
+    "uk": "Інженер з AI-інтеграцій та автоматизації"
+  },
+  "location": {
+    "en": "Kyiv, Ukraine · working remotely",
+    "uk": "Київ, Україна · працюю віддалено"
+  },
+  "pitch": {
+    "en": "I build AI agents, voice tools and business automations, from a working prototype to a product people use. My background is DevOps and cloud infrastructure, so what I build also runs reliably.",
+    "uk": "Створюю AI-агентів, голосові інструменти та автоматизації для бізнесу: від робочого прототипу до продукту, яким користуються. Мій бекграунд — DevOps і хмарна інфраструктура, тож зроблене ще й стабільно працює."
+  },
+  "contacts": [
+    {
+      "kind": "cv",
+      "icon": "file-user",
+      "label": {
+        "en": "Résumé",
+        "uk": "Резюме"
+      },
+      "sub": {
+        "en": "CV · save as PDF",
+        "uk": "CV · можна зберегти в PDF"
+      },
+      "url": "cv.html"
+    },
+    {
+      "kind": "github",
+      "icon": "code-2",
+      "label": {
+        "en": "GitHub",
+        "uk": "GitHub"
+      },
+      "sub": "Pavlovskyi-Andrii",
+      "url": "https://github.com/Pavlovskyi-Andrii"
+    },
+    {
+      "kind": "linkedin",
+      "icon": "briefcase-business",
+      "label": {
+        "en": "LinkedIn",
+        "uk": "LinkedIn"
+      },
+      "sub": "andrii-pavlovskyi",
+      "url": "https://www.linkedin.com/in/andrii-pavlovskyi-33567683/"
+    },
+    {
+      "kind": "telegram",
+      "icon": "send",
+      "label": {
+        "en": "Telegram",
+        "uk": "Telegram"
+      },
+      "sub": {
+        "en": "Fastest reply",
+        "uk": "Найшвидша відповідь"
+      },
+      "url": "https://t.me/+380934948881"
+    },
+    {
+      "kind": "email",
+      "icon": "mail",
+      "label": {
+        "en": "Email",
+        "uk": "Email"
+      },
+      "sub": "pavlovskyiandrii@gmail.com",
+      "url": "mailto:pavlovskyiandrii@gmail.com"
+    }
+  ],
+  "cta": {
+    "title": {
+      "en": "Need an AI integration or an automation?",
+      "uk": "Потрібна AI-інтеграція чи автоматизація?"
+    },
+    "text": {
+      "en": "Tell me what takes your team the most time. I will suggest what to automate, estimate it in hours and show results in stages.",
+      "uk": "Розкажіть, що забирає у вашої команди найбільше часу. Запропоную, що автоматизувати, оціню в годинах і покажу результат етапами."
+    },
+    "button": {
+      "en": "Write in Telegram",
+      "uk": "Написати в Telegram"
+    }
+  },
+  "focus": [
+    {
+      "icon": "bot",
+      "title": {
+        "en": "AI agents & automation",
+        "uk": "AI-агенти та автоматизація"
+      },
+      "text": {
+        "en": "Multi-agent pipelines with a human approval step, MCP tools, integrations with Google Sheets, CRMs and APIs.",
+        "uk": "Конвеєри з кількох агентів із кроком затвердження людиною, MCP-інструменти, інтеграції з Google Таблицями, CRM та API."
+      }
+    },
+    {
+      "icon": "mic",
+      "title": {
+        "en": "Voice & local AI",
+        "uk": "Голос і локальний AI"
+      },
+      "text": {
+        "en": "Dictation with whisper.cpp on the user's own computer, offline text-to-speech, voice-first products.",
+        "uk": "Диктовка з whisper.cpp прямо на комп'ютері користувача, озвучка без інтернету, продукти, якими керують голосом."
+      }
+    },
+    {
+      "icon": "cloud-cog",
+      "title": {
+        "en": "DevOps & cloud",
+        "uk": "DevOps і хмара"
+      },
+      "text": {
+        "en": "AWS, Kubernetes, Terraform, Docker and CI/CD: the infrastructure that keeps a product running after launch.",
+        "uk": "AWS, Kubernetes, Terraform, Docker і CI/CD: інфраструктура, на якій продукт працює й після запуску."
+      }
+    },
+    {
+      "icon": "scan-search",
+      "title": {
+        "en": "Reverse engineering",
+        "uk": "Reverse engineering"
+      },
+      "text": {
+        "en": "Clean-room analysis of how an app behaves, a written spec, then my own implementation with no borrowed code.",
+        "uk": "Clean-room розбір того, як поводиться програма, письмова специфікація, потім власна реалізація без запозиченого коду."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "area": {
+        "en": "Languages",
+        "uk": "Мови програмування"
+      },
+      "items": [
+        "Python",
+        "JavaScript (Node.js)",
+        "HTML & CSS",
+        "Bash"
+      ]
+    },
+    {
+      "area": {
+        "en": "AI",
+        "uk": "AI"
+      },
+      "items": [
+        "ChatGPT, Claude, Gemini",
+        "MCP",
+        "whisper.cpp",
+        "Piper TTS (sherpa-onnx)"
+      ]
+    },
+    {
+      "area": {
+        "en": "Backend & data",
+        "uk": "Бекенд і дані"
+      },
+      "items": [
+        "Flask",
+        "REST APIs",
+        "SQLite",
+        "Google Sheets API"
+      ]
+    },
+    {
+      "area": {
+        "en": "Desktop",
+        "uk": "Десктоп"
+      },
+      "items": [
+        "Electron",
+        "uiohook",
+        "koffi (Win32)"
+      ]
+    },
+    {
+      "area": {
+        "en": "DevOps & cloud",
+        "uk": "DevOps і хмара"
+      },
+      "items": [
+        "AWS (EKS, EC2)",
+        "Kubernetes",
+        "Terraform",
+        "ArgoCD",
+        "Docker",
+        "GitHub Actions",
+        "Render"
+      ]
+    },
+    {
+      "area": {
+        "en": "Hardware",
+        "uk": "Залізо"
+      },
+      "items": [
+        "Embedded Linux",
+        "Raspberry Pi",
+        "Soldering (DIP & SMD)"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "en": "AI teams that work on their own and ask a human only when it matters",
+      "uk": "AI-команди, що працюють самі й кличуть людину лише тоді, коли це справді потрібно"
+    },
+    {
+      "en": "Voice interfaces and AI that runs locally",
+      "uk": "Голосові інтерфейси та AI, що працює локально"
+    },
+    {
+      "en": "Embedded systems and hardware prototypes",
+      "uk": "Вбудовані системи та прототипи заліза"
+    }
+  ],
+  "tags": {
+    "en": "AI · Automation · DevOps",
+    "uk": "AI · Автоматизація · DevOps"
+  },
+  "available": {
+    "en": "Open to projects",
+    "uk": "Відкритий до проєктів"
+  },
+  "kaizen": {
+    "en": "Small improvements, every day",
+    "uk": "Маленькі покращення щодня"
+  },
+  "headline": {
+    "en": [
+      "Agents do the work.",
+      "People make the call."
+    ],
+    "uk": [
+      "Агенти працюють.",
+      "Рішення — за людиною."
+    ]
+  },
+  "sports": {
+    "records": [
+      {
+        "icon": "trophy",
+        "title": {
+          "en": "Ironman 70.3",
+          "uk": "Ironman 70.3"
+        },
+        "value": "5:47",
+        "date": "2025-08-30",
+        "note": {
+          "en": "1.9 km swim · 90 km bike · 21.1 km run",
+          "uk": "1,9 км плавання · 90 км вело · 21,1 км бігу"
+        }
+      },
+      {
+        "icon": "medal",
+        "title": {
+          "en": "Half marathon",
+          "uk": "Напівмарафон"
+        },
+        "value": "1:47",
+        "confirm": true,
+        "note": {
+          "en": "Personal best · 21.1 km",
+          "uk": "Особистий рекорд · 21,1 км"
+        }
+      }
+    ],
+    "source": {
+      "en": "Garmin",
+      "uk": "Garmin"
+    }
+  }
+}

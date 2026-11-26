@@ -1,0 +1,66 @@
+{
+  "slug": "road-to-sub5",
+  "order": 4,
+  "title": "Road to SUB5",
+  "icon": "watch",
+  "period": { "en": "Oct – Nov 2025", "uk": "жовтень – листопад 2025" },
+  "status": { "en": "Personal tool · runs on Render", "uk": "Особистий інструмент · працює на Render" },
+  "statusKind": "live",
+  "tagline": {
+    "en": "Workout data from Garmin straight into a weekly training sheet",
+    "uk": "Дані тренувань із Garmin одразу в тижневий план у Google Таблиці"
+  },
+  "summary": {
+    "en": "A Flask app that pulls workouts from Garmin Connect, keeps them in SQLite and fills a fixed weekly training sheet with power, pace and heart rate. A web dashboard shows the week at a glance.",
+    "uk": "Flask-застосунок забирає тренування з Garmin Connect, зберігає їх у SQLite і заповнює тижневий план у Google Таблиці: потужність, темп, пульс. Веб-дашборд показує тиждень одним поглядом."
+  },
+  "links": [
+    { "kind": "repo", "label": { "en": "Source code", "uk": "Код" }, "url": "https://github.com/Pavlovskyi-Andrii/sub5_project" }
+  ],
+  "stack": ["Python", "Flask", "garminconnect", "gspread", "Google Sheets API", "SQLite", "gunicorn", "Render"],
+  "facts": [
+    { "value": "5", "label": { "en": "bike metrics per ride", "uk": "метрик вела на заїзд" } },
+    { "value": "4", "label": { "en": "run metrics per run", "uk": "метрики бігу на пробіжку" } },
+    { "value": "1 click", "label": { "en": "manual sync from the dashboard", "uk": "ручна синхронізація з дашборду" } }
+  ],
+  "images": {
+    "cover": { "en": "Road to SUB5: from Garmin Connect to a Google Sheet and a dashboard", "uk": "Road to SUB5: від Garmin Connect до Google Таблиці й дашборду" }
+  },
+  "sections": [
+    {
+      "title": { "en": "The problem", "uk": "Проблема" },
+      "body": {
+        "en": "The training plan lives in a Google Sheet with a fixed weekly layout. Without this app, every ride and run had to be copied from Garmin into the right cells by hand.",
+        "uk": "План тренувань живе в Google Таблиці з фіксованою тижневою структурою. Без цього застосунку кожен заїзд і пробіжку доводилося вручну переносити з Garmin у потрібні клітинки."
+      }
+    },
+    {
+      "title": { "en": "How it works", "uk": "Як це працює" },
+      "items": {
+        "en": [
+          "The Flask app signs in to Garmin Connect through the garminconnect library and fetches new activities on a schedule.",
+          "Workouts are stored in SQLite, so the dashboard and the sheet read the same data.",
+          "gspread writes metrics into the weekly blocks: Saturday long ride and brick run, Sunday long run, interval days, plus a raw-data sheet for checks.",
+          "Rides get average watts, Normalized Power, TSS, cadence and heart rate; runs get distance, pace, heart rate and HRV.",
+          "Updates go in batches to save Google API quota.",
+          "The web dashboard shows a weekly calendar, a performance page and the sync log, with buttons for a manual sync."
+        ],
+        "uk": [
+          "Flask-застосунок входить у Garmin Connect через бібліотеку garminconnect і за розкладом забирає нові активності.",
+          "Тренування зберігаються в SQLite, тож дашборд і таблиця читають ті самі дані.",
+          "gspread записує метрики в тижневі блоки: субота — довгий вел і брик-біг, неділя — довгий біг, дні інтервалів, плюс аркуш із сирими даними для перевірки.",
+          "Для заїздів — середні вати, Normalized Power, TSS, каденс і пульс; для бігу — дистанція, темп, пульс і HRV.",
+          "Оновлення йдуть пакетами, щоб берегти квоту Google API.",
+          "Веб-дашборд показує тижневий календар, сторінку performance і журнал синхронізацій, з кнопками ручного запуску."
+        ]
+      }
+    },
+    {
+      "title": { "en": "Deployment", "uk": "Розгортання" },
+      "body": {
+        "en": "It runs as a Render web service with gunicorn and redeploys automatically on every push to GitHub.",
+        "uk": "Працює як веб-сервіс на Render із gunicorn і сам перевикладається після кожного push у GitHub."
+      }
+    }
+  ]
+}
