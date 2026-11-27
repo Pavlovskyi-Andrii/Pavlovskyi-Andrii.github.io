@@ -1,14 +1,48 @@
 {
-  "role": { "en": "AI integration & automation engineer · DevOps", "uk": "Інженер з AI-інтеграцій та автоматизації · DevOps" },
+  "role": {
+    "en": "AI integration & automation engineer · DevOps",
+    "uk": "Інженер з AI-інтеграцій та автоматизації · DevOps"
+  },
   "summary": {
-    "en": "AI integration and automation engineer with a DevOps background. I take a business process from idea to a working tool: AI agents with a human approval step, voice interfaces, integrations with Google Sheets, CRMs and APIs, and the cloud infrastructure and CI/CD that keep them running.",
-    "uk": "Інженер з AI-інтеграцій та автоматизації з бекграундом у DevOps. Доводжу бізнес-процес від ідеї до робочого інструмента: AI-агенти з кроком затвердження людиною, голосові інтерфейси, інтеграції з Google Таблицями, CRM та API, а також хмарна інфраструктура й CI/CD, на яких усе це працює."
+    "en": "AI integration and automation engineer with a DevOps background and over ten years of running my own businesses. I take a business process from idea to a working tool: AI agents with a human approval step, voice interfaces, integrations with Google Sheets, CRMs and APIs, and the cloud infrastructure and CI/CD that keep them running.\n\nAs an entrepreneur I ran a holiday home-decoration business for 10 years (my own installation crews, 150+ houses), a custom furniture business, and for 3 years an Uber partner fleet that connected 1,500 cars to the platform. I also bring digital marketing: Facebook Ads, Google Ads and CPA / affiliate marketing, two advertising certificates, and confident Google Sheets.",
+    "uk": "Інженер з AI-інтеграцій та автоматизації з бекграундом у DevOps і понад десятьма роками власного бізнесу. Доводжу бізнес-процес від ідеї до робочого інструмента: AI-агенти з кроком затвердження людиною, голосові інтерфейси, інтеграції з Google Таблицями, CRM та API, а також хмарна інфраструктура й CI/CD, на яких усе це працює.\n\nЯк підприємець 10 років вів бізнес з новорічного оформлення будинків (власні бригади монтажників, 150+ будинків), бізнес з виготовлення меблів і 3 роки — партнерство з Uber, у межах якого підключили до платформи 1 500 автомобілів. Також маю досвід digital-маркетингу: реклама у Facebook і Google, CPA / affiliate-маркетинг, два сертифікати з реклами, впевнена робота з Google Таблицями."
   },
   "experience": [
     {
-      "title": { "en": "AI integration & automation engineer", "uk": "Інженер з AI-інтеграцій та автоматизації" },
-      "org": { "en": "Independent · freelance", "uk": "Самостійна практика · фриланс" },
-      "period": { "en": "2025 – now", "uk": "2025 – дотепер" },
+      "title": {
+        "en": "Assembly technician → multi-skilled technician",
+        "uk": "Технік-конструктор (збірка) → майстер-універсал"
+      },
+      "org": {
+        "en": "Iriy",
+        "uk": "Ірій"
+      },
+      "period": {
+        "en": "Apr 2026 – now",
+        "uk": "04.2026 – дотепер"
+      },
+      "items": {
+        "en": [
+          "Started as an assembly technician; now a multi-skilled technician (current role)."
+        ],
+        "uk": [
+          "Почав як технік-конструктор зі збірки; зараз — майстер-універсал (поточна посада)."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "AI integration & automation engineer",
+        "uk": "Інженер з AI-інтеграцій та автоматизації"
+      },
+      "org": {
+        "en": "Independent · freelance",
+        "uk": "Самостійна практика · фриланс"
+      },
+      "period": {
+        "en": "2025 – now",
+        "uk": "2025 – дотепер"
+      },
       "items": {
         "en": [
           "**FactoryOS** — an AI content-production system: 12 AI workers, an 8-stage pipeline and a human approval gate; 1,100+ commits since October 2026.",
@@ -29,11 +63,23 @@
       }
     },
     {
-      "title": { "en": "DevOps engineer", "uk": "DevOps-інженер" },
-      "org": { "en": "Freelance · crypto infrastructure and automation projects", "uk": "Фриланс · інфраструктура й автоматизація крипто-проєктів" },
-      "period": { "en": "2024 – 2025", "uk": "2024 – 2025" },
+      "title": {
+        "en": "DevOps engineer · blockchain automation & infrastructure lead",
+        "uk": "DevOps-інженер · лід з блокчейн-автоматизації та інфраструктури"
+      },
+      "org": {
+        "en": "Freelance · crypto infrastructure and automation projects",
+        "uk": "Фриланс · інфраструктура й автоматизація крипто-проєктів"
+      },
+      "period": {
+        "en": "2023 – 2025",
+        "uk": "2023 – 2025"
+      },
       "items": {
         "en": [
+          "Deployed and ran multi-user infrastructure: 100+ isolated environments.",
+          "Network segmentation with VPN and proxies for isolation and OPSEC; client nodes and RPC interfaces.",
+          "Internal dashboards for monitoring and process control; access, key and environment security management.",
           "CI/CD pipelines with Jenkins and GitHub Actions; deployments with Docker, Docker Compose and Kubernetes (k3s).",
           "AWS infrastructure as code with Terraform (state in S3) and configuration with Ansible; EKS projects with ArgoCD.",
           "Monitoring with Grafana and Prometheus; secrets in HashiCorp Vault and GitHub encrypted secrets.",
@@ -41,6 +87,9 @@
           "Blockchain node infrastructure across several cloud providers."
         ],
         "uk": [
+          "Розгортання й адміністрування багатокористувацької інфраструктури: 100+ ізольованих середовищ.",
+          "Мережева сегментація через VPN і proxy для ізоляції та OPSEC; клієнтські вузли й RPC-інтерфейси.",
+          "Внутрішні dashboard-рішення для моніторингу й контролю процесів; керування доступами, ключами та безпекою середовищ.",
           "CI/CD-пайплайни на Jenkins і GitHub Actions; деплой через Docker, Docker Compose і Kubernetes (k3s).",
           "Інфраструктура AWS як код на Terraform (стан у S3), конфігурація через Ansible; проєкти на EKS з ArgoCD.",
           "Моніторинг на Grafana і Prometheus; секрети в HashiCorp Vault і GitHub encrypted secrets.",
@@ -48,17 +97,154 @@
           "Інфраструктура блокчейн-нод у кількох хмарних провайдерів."
         ]
       }
+    },
+    {
+      "title": {
+        "en": "Founder · Uber partner fleet",
+        "uk": "Засновник · партнер Uber"
+      },
+      "org": {
+        "en": "Own business",
+        "uk": "Власний бізнес"
+      },
+      "period": {
+        "en": "3 years",
+        "uk": "3 роки"
+      },
+      "items": {
+        "en": [
+          "Connected 1,500 cars to the Uber platform in 3 years.",
+          "Ran driver and vehicle onboarding to the platform."
+        ],
+        "uk": [
+          "За 3 роки підключили до платформи Uber 1 500 автомобілів.",
+          "Підключення водіїв і авто до платформи."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Founder · holiday home decoration",
+        "uk": "Засновник · новорічне оформлення будинків"
+      },
+      "org": {
+        "en": "Own business",
+        "uk": "Власний бізнес"
+      },
+      "period": {
+        "en": "10 years",
+        "uk": "10 років"
+      },
+      "items": {
+        "en": [
+          "Holiday decoration of private houses with own installation crews.",
+          "150+ houses installed over 10 years."
+        ],
+        "uk": [
+          "Новорічне оформлення приватних будинків власними бригадами монтажників.",
+          "За 10 років змонтовано оформлення на 150+ будинках."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Founder · custom furniture",
+        "uk": "Засновник · виготовлення меблів"
+      },
+      "org": {
+        "en": "Own business",
+        "uk": "Власний бізнес"
+      },
+      "period": {
+        "en": "",
+        "uk": ""
+      },
+      "items": {
+        "en": [
+          "Custom furniture making."
+        ],
+        "uk": [
+          "Виготовлення меблів на замовлення."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Digital marketing",
+        "uk": "Digital-маркетинг"
+      },
+      "org": {
+        "en": "Own businesses",
+        "uk": "Власні бізнеси"
+      },
+      "period": {
+        "en": "",
+        "uk": ""
+      },
+      "items": {
+        "en": [
+          "Setting up and running Facebook Ads and Google Ads campaigns.",
+          "CPA and affiliate marketing.",
+          "Two advertising certificates: Internet marketing; Online advertising technologies.",
+          "Confident user of Google Sheets."
+        ],
+        "uk": [
+          "Налаштування й ведення реклами у Facebook Ads і Google Ads.",
+          "CPA та affiliate-маркетинг.",
+          "Два сертифікати з реклами: інтернет-маркетинг; рекламні технології в інтернеті.",
+          "Впевнена робота з Google Таблицями."
+        ]
+      }
     }
   ],
   "education": [
-    { "en": "**DanIT School** — intensive DevOps course", "uk": "**DanIT School** — інтенсивний курс DevOps" }
+    {
+      "en": "**Interregional Academy of Personnel Management (MAUP)** — Master, Political Institutions and Processes (2009–2010); Bachelor, Political Leadership and PR (2005–2009)",
+      "uk": "**Міжрегіональна академія управління персоналом (МАУП)** — магістр, «Політичні інститути та процеси» (2009–2010); бакалавр, «Політичне лідерство та PR» (2005–2009)"
+    },
+    {
+      "en": "**Kyiv Technical College of Electronic Devices** — junior specialist in electronic engineering, radio measurements (2001–2005)",
+      "uk": "**Київський технікум електронних приладів** — молодший спеціаліст з електронної інженерії, радіотехнічні вимірювання (2001–2005)"
+    },
+    {
+      "en": "**DanIT School** — DevOps engineer, intensive course (2024–2025)",
+      "uk": "**DanIT School** — DevOps-інженер, інтенсивний курс (2024–2025)"
+    },
+    {
+      "en": "**IT Generation** — Front-End developer (2023–2024)",
+      "uk": "**IT Generation** — Front-End розробник (2023–2024)"
+    },
+    {
+      "en": "**IT Step** — Python programming fundamentals (2023–2024)",
+      "uk": "**IT Step** — основи програмування на Python (2023–2024)"
+    },
+    {
+      "en": "Internet marketing; Online advertising technologies — two certificates",
+      "uk": "Інтернет-маркетинг; рекламні технології в інтернеті — два сертифікати"
+    },
+    {
+      "en": "UAV engineer — basic course",
+      "uk": "Інженер БПЛА — базовий курс"
+    }
   ],
   "languages": [
-    { "en": "Ukrainian, Russian — fluent", "uk": "Українська, російська — вільно" },
-    { "en": "English — B1 (EF SET certificate, 2022)", "uk": "Англійська — B1 (сертифікат EF SET, 2022)" }
+    {
+      "en": "Ukrainian, Russian — fluent",
+      "uk": "Українська, російська — вільно"
+    },
+    {
+      "en": "English — B1 (EF SET certificate, 2022)",
+      "uk": "Англійська — B1 (сертифікат EF SET, 2022)"
+    }
   ],
   "beyond": [
-    { "en": "Ironman 70.3 finisher — 5:47 (30 Aug 2025); half marathon personal best 1:47.", "uk": "Фінішер Ironman 70.3 — 5:47 (30.08.2025); особистий рекорд у напівмарафоні 1:47." },
-    { "en": "Hardware: embedded Linux, Raspberry Pi, soldering (DIP & SMD).", "uk": "Залізо: embedded Linux, Raspberry Pi, паяння (DIP і SMD)." }
+    {
+      "en": "Ironman 70.3 finisher — 5:47 (30 Aug 2025); half marathon personal best 1:47.",
+      "uk": "Фінішер Ironman 70.3 — 5:47 (30.08.2025); особистий рекорд у напівмарафоні 1:47."
+    },
+    {
+      "en": "Hardware: FPV drone assembly 10–15″ (full cycle), soldering (DIP & SMD), mobile device repair, embedded Linux, Raspberry Pi.",
+      "uk": "Залізо: збирання FPV-дронів 10–15″ (повний цикл), паяння (DIP і SMD), ремонт мобільних пристроїв, embedded Linux, Raspberry Pi."
+    }
   ]
 }

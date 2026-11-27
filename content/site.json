@@ -202,6 +202,18 @@
     },
     {
       "area": {
+        "en": "Marketing",
+        "uk": "Маркетинг"
+      },
+      "items": [
+        "Facebook Ads",
+        "Google Ads",
+        "CPA / affiliate",
+        "Google Sheets"
+      ]
+    },
+    {
+      "area": {
         "en": "Hardware",
         "uk": "Залізо"
       },
