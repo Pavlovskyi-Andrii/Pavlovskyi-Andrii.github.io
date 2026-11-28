@@ -344,7 +344,7 @@ function topbar(root) {
 <header class="top">
   <div class="top-in wrap">
     <a class="brand" href="${root}index.html"><span class="mark" aria-hidden="true">${esc(site.initials)}</span><span class="bname">${L(site.name)}</span></a>
-    <nav class="nav" aria-label="Sections">${nav.map(([id, en, uk]) => `<a href="${root}index.html#${id}">${T(en, uk)}</a>`).join('')}<a href="${root}cv.html">${T('Résumé', 'Резюме')}</a></nav>
+    <nav class="nav" aria-label="Sections">${nav.map(([id, en, uk]) => `<a href="${root}index.html#${id}">${T(en, uk)}</a>`).join('')}<a class="nav-cv" href="${root}cv.html">${icon('file-user')}${T('Résumé', 'Резюме')}</a></nav>
     <div class="tools">
       <div class="seg-btn" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-label="English">EN</button><button type="button" data-set-lang="uk" aria-label="Українська">UK</button></div>
       <button type="button" class="theme-btn" data-toggle-theme aria-label="Switch light / dark theme" title="Light / dark">${icon('sun')}${icon('moon')}</button>
@@ -389,7 +389,7 @@ function hero() {
   const photo = existsSync(join(ROOT, 'static', site.photo))
     ? `<img src="${esc(site.photo)}" alt="${esc(site.name.en)}" width="168" height="168">`
     : `<span class="ph-initials" aria-hidden="true">${esc(site.initials)}</span>`;
-  const menu = site.contacts.map((c, i) => `<a class="pm${i === 0 ? ' on' : ''}" href="${esc(c.url)}">${tile(c.icon, 'sm')}<span class="pm-t"><b>${L(c.label)}</b><small>${L(c.sub)}</small></span>${icon('chevron-right')}</a>`).join('');
+  const menu = site.contacts.map((c, i) => `<a class="pm${i === 0 ? ' on' : ''}${c.kind === 'cv' ? ' neon' : ''}" href="${esc(c.url)}">${tile(c.icon, 'sm')}<span class="pm-t"><b>${L(c.label)}</b><small>${L(c.sub)}</small></span>${icon('chevron-right')}</a>`).join('');
   const ironman = (site.sports?.records || [])[0];
   const tg = site.contacts.find((c) => c.kind === 'telegram');
   const hl = site.headline;
@@ -421,6 +421,7 @@ function hero() {
       <div class="actions">
         <a class="btn primary" href="#projects">${T('See projects', 'Дивитися проєкти')}${icon('arrow-right')}</a>
         ${tg ? `<a class="btn" href="${esc(tg.url)}">${icon('send')}${T('Write in Telegram', 'Написати в Telegram')}</a>` : ''}
+        <a class="btn neon" href="cv.html">${icon('file-user')}${T('Go to résumé', 'Перейти до резюме')}</a>
       </div>
       <ul class="focus-mini">${site.focus.map((f) => `<li>${tile(f.icon, 'xs')}${L(f.title)}</li>`).join('')}</ul>
     </div>
@@ -474,7 +475,7 @@ function indexPage() {
       <div class="actions">
         ${tg ? `<a class="btn primary big" href="${esc(tg.url)}">${icon('send')}${L(site.cta.button)}</a>` : ''}
         ${mail ? `<a class="btn big" href="${esc(mail.url)}">${icon('mail')}Email</a>` : ''}
-        <a class="btn big" href="cv.html">${icon('file-user')}${T('Résumé', 'Резюме')}</a>
+        <a class="btn big neon" href="cv.html">${icon('file-user')}${T('Résumé', 'Резюме')}</a>
       </div>
     </div>
   </section>

@@ -156,6 +156,49 @@
       g.classList.add('anim');
       play.observe(g);
     });
+
+    // Numbers roll like an odometer when they come into view.
+    const roll = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      roll.unobserve(e.target);
+      const strips = [...e.target.querySelectorAll('.odo-s')];
+      strips.forEach((s) => { s.style.transform = `translate3d(0, ${-1.12 * Number(s.dataset.to)}em, 0)`; });
+      // once the last digit lands, swap the drums for plain text so spacing and copy/paste are natural
+      const ms = Math.max(0, ...strips.map((s) => parseFloat(s.style.getPropertyValue('--t')) * 1000 + parseFloat(s.style.getPropertyValue('--dl'))));
+      const settle = () => {
+        e.target.querySelectorAll('.odo').forEach((o) => o.replaceWith(document.createTextNode(String(Number(o.firstChild.dataset.to) % 10))));
+        e.target.querySelectorAll('.odo-sr').forEach((sr) => sr.remove());
+        e.target.querySelectorAll('span[aria-hidden="true"]').forEach((t) => t.replaceWith(document.createTextNode(t.textContent)));
+        e.target.normalize();
+      };
+      setTimeout(settle, ms + 120);
+    }), { threshold: 0.4 });
+    document.querySelectorAll('.rec-v, .stat dd, .pstats dd').forEach((el) => {
+      let n = 0;
+      const walk = (node) => {
+        [...node.childNodes].forEach((c) => {
+          if (c.nodeType === 1) { if (c.tagName !== 'SMALL') walk(c); return; }
+          if (c.nodeType !== 3 || !/\d/.test(c.nodeValue)) return;
+          const frag = document.createDocumentFragment();
+          const sr = document.createElement('span'); sr.className = 'odo-sr'; sr.textContent = c.nodeValue; frag.append(sr);
+          [...c.nodeValue].forEach((ch) => {
+            if (!/\d/.test(ch)) { const t = document.createElement('span'); t.setAttribute('aria-hidden', 'true'); t.textContent = ch; frag.append(t); return; }
+            const d = Number(ch), laps = 1 + (n % 2);
+            const box = document.createElement('span'); box.className = 'odo'; box.setAttribute('aria-hidden', 'true');
+            const strip = document.createElement('span'); strip.className = 'odo-s';
+            for (let k = 0; k <= laps * 10 + d; k++) { const b = document.createElement('b'); b.textContent = String(k % 10); strip.append(b); }
+            strip.dataset.to = String(laps * 10 + d);
+            strip.style.setProperty('--dl', `${n * 90}ms`);
+            strip.style.setProperty('--t', `${1.3 + laps * 0.35}s`);
+            box.append(strip); frag.append(box); n++;
+          });
+          c.replaceWith(frag);
+        });
+      };
+      walk(el);
+      if (n) roll.observe(el);
+    });
+
     document.querySelectorAll('.wcols').forEach((w) => {
       w.querySelectorAll('.stack').forEach((s, i) => s.style.setProperty('--d', `${i * 45}ms`));
       w.classList.add('anim');

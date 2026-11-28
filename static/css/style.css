@@ -534,9 +534,31 @@ aside .panel.tight { padding: 18px 20px; }
 .wcols.anim.play .stack { animation: grow-up .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
 @keyframes grow-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
+/* ---------- neon résumé buttons ---------- */
+.btn.neon, .nav-cv {
+  background: linear-gradient(120deg, #22c55e, #a3e635 45%, #2dd4bf 90%); background-size: 200% 100%;
+  border-color: transparent; color: #04140b; font-weight: 650;
+  box-shadow: 0 0 0 1px rgba(163, 230, 53, .35), 0 8px 26px rgba(34, 197, 94, .38), 0 0 22px rgba(163, 230, 53, .35);
+  animation: neon-flow 5s ease-in-out infinite;
+}
+.btn.neon:hover, .nav-cv:hover { color: #04140b; text-decoration: none; filter: brightness(1.08); box-shadow: 0 0 0 1px rgba(163, 230, 53, .5), 0 10px 30px rgba(34, 197, 94, .5), 0 0 30px rgba(163, 230, 53, .5); }
+.nav a.nav-cv { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding: 6px 12px; border-radius: 10px; color: #04140b; }
+.nav a.nav-cv .i { width: 15px; height: 15px; }
+.pm.neon { border-color: rgba(163, 230, 53, .55); background: linear-gradient(120deg, rgba(34, 197, 94, .22), rgba(163, 230, 53, .16) 50%, rgba(45, 212, 191, .2)); box-shadow: 0 0 22px rgba(163, 230, 53, .22); }
+.pm.neon .tile { color: #bef264; border-color: rgba(163, 230, 53, .5); }
+[data-theme="light"] .pm.neon .tile { color: #15803d; }
+@keyframes neon-flow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ---------- rolling digits ---------- */
+.odo { display: inline-block; height: 1.12em; line-height: 1.12em; overflow: hidden; vertical-align: -0.16em; }
+.odo-s { display: flex; flex-direction: column; transform: translate3d(0, 0, 0); transition: transform var(--t, 1.6s) cubic-bezier(.12, .9, .22, 1) var(--dl, 0s); }
+.odo-s b { display: block; height: 1.12em; font-weight: inherit; }
+.odo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .bg, .kanji-v { transform: none !important; }
+  .btn.neon, .nav-cv { animation: none !important; }
 }
 
 /* ---------- print (résumé) ---------- */
