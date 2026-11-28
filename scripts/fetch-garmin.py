@@ -86,6 +86,14 @@ def main() -> int:
                 print(f"garmin: GARMIN_TOKENS is JSON with keys {keys}")
             except ValueError as err:
                 print(f"garmin: GARMIN_TOKENS is not valid JSON (length {len(tokens)}): {err.msg} at char {err.pos}")
+                found = {}
+                for key in ("di_token", "di_refresh_token", "di_client_id"):
+                    m = re.search(rf'"?{key}"?\W*"([^"]+)"', tokens)
+                    if m:
+                        found[key] = m.group(1)
+                print(f"garmin: recovered fields {sorted(found)}")
+                found.setdefault("di_client_id", "GARMIN_CONNECT_MOBILE_ANDROID_DI")
+                tokens = json.dumps(found)
         api = Garmin(email, password) if (email and password) else Garmin()
         api.login(tokens or str(pathlib.Path("~/.garminconnect").expanduser()))
         end = dt.date.today()
