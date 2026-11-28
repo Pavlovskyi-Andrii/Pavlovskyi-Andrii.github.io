@@ -62,13 +62,26 @@ def main() -> int:
     except ImportError:
         print('garmin: library missing, run: pip install "garminconnect>=0.3.2"')
         return 0
-    store = pathlib.Path("~/.garminconnect").expanduser()
+    import logging
+
+    class _OnlyLoadErrors(logging.Filter):  # surface why saved tokens failed, never the tokens themselves
+        def filter(self, record):
+            return "Failed to cleanly load tokens" in record.getMessage()
+
+    handler = logging.StreamHandler(sys.stdout)
+    handler.addFilter(_OnlyLoadErrors())
+    lib_log = logging.getLogger("garminconnect")
+    lib_log.addHandler(handler)
+    lib_log.setLevel(logging.DEBUG)
     try:
         if tokens:
-            store.mkdir(mode=0o700, parents=True, exist_ok=True)
-            (store / "garmin_tokens.json").write_text(tokens)
+            try:
+                keys = sorted(json.loads(tokens))
+                print(f"garmin: GARMIN_TOKENS is JSON with keys {keys}")
+            except ValueError:
+                print(f"garmin: GARMIN_TOKENS is not valid JSON (length {len(tokens)}, starts with {tokens[:1]!r})")
         api = Garmin(email, password) if (email and password) else Garmin()
-        api.login(str(store))
+        api.login(tokens or str(pathlib.Path("~/.garminconnect").expanduser()))
         end = dt.date.today()
         start = end - dt.timedelta(days=400)
         activities = api.get_activities_by_date(start.isoformat(), end.isoformat()) or []
