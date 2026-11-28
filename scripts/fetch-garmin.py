@@ -78,6 +78,15 @@ def main() -> int:
             import re
             # a terminal copy can wrap long tokens and Windows can add a BOM; the JSON is plain ASCII without spaces
             tokens = re.sub(r"[^\x21-\x7e]", "", tokens)
+            if not tokens.startswith("{"):  # base64-encoded token JSON
+                import base64
+                try:
+                    decoded = base64.b64decode(tokens + "=" * (-len(tokens) % 4)).decode("utf-8")
+                    if decoded.lstrip().startswith("{"):
+                        tokens = re.sub(r"[^\x21-\x7e]", "", decoded)
+                        print("garmin: GARMIN_TOKENS was base64, decoded it")
+                except ValueError:
+                    pass
             if "'" in tokens and '"' not in tokens:  # Python dict printed instead of JSON
                 tokens = tokens.replace("'", '"')
             if not tokens.startswith("{"):  # pasted without the outer braces
