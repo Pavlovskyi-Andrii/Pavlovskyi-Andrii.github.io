@@ -75,6 +75,8 @@ def main() -> int:
     lib_log.setLevel(logging.DEBUG)
     try:
         if tokens:
+            if not tokens.startswith("{"):  # pasted without the outer braces
+                tokens = "{" + tokens.rstrip().rstrip(",") + "}"
             try:
                 keys = sorted(json.loads(tokens))
                 print(f"garmin: GARMIN_TOKENS is JSON with keys {keys}")
