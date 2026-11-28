@@ -7,8 +7,8 @@
   "status": { "en": "Prototype · configurator is live", "uk": "Прототип · конфігуратор працює" },
   "statusKind": "beta",
   "tagline": {
-    "en": "A daily podcast only about what interests you",
-    "uk": "Щоденний подкаст лише про те, що вам цікаво"
+    "en": "A web app that builds a podcast around your priority topics",
+    "uk": "Веб-застосунок, що формує подкаст для вас за вашими пріоритетними темами"
   },
   "summary": {
     "en": "A pilot product inside FactoryOS. A listener sets topics, sources, voice and schedule; agents will gather, write and voice the episode. The configurator is live; real episodes are the next stage.",

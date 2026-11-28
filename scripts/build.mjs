@@ -454,7 +454,7 @@ function indexPage() {
       <div>
         ${secHead({ jp: '技術', romaji: 'gijutsu', title: { en: 'Skills and tools', uk: 'Навички та інструменти' } })}
         <div class="glass panel tight">
-          <table class="sk"><tbody>${site.skills.map((s) => `<tr><th scope="row">${L(s.area)}</th><td><ul class="chips">${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table>
+          <table class="sk"><tbody>${site.skills.map((s) => `<tr><th scope="row"><span class="sk-h">${tile(s.icon || 'sparkles', 'xs')}${L(s.area)}</span></th><td><ul class="chips">${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table>
         </div>
       </div>
       <aside>
@@ -563,17 +563,17 @@ function cvPage() {
       </div>
     </header>
     <ul class="cv-contacts">${contacts}</ul>
-    <section><h2>${T('Summary', 'Коротко')}</h2>${LB(cv.summary)}</section>
-    <section><h2>${T('Experience', 'Досвід')}</h2>${exp}</section>
-    <section><h2>${T('Selected projects', 'Вибрані проєкти')}</h2><ul class="dots">${proj}</ul></section>
-    <section><h2>${T('Skills', 'Навички')}</h2>
-      <table class="sk"><tbody>${site.skills.map((s) => `<tr><th scope="row">${L(s.area)}</th><td>${s.items.map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>
+    <section><h2>${tile('user-round', 'xs')}${T('Summary', 'Коротко')}</h2>${LB(cv.summary)}</section>
+    <section><h2>${tile('briefcase-business', 'xs')}${T('Experience', 'Досвід')}</h2>${exp}</section>
+    <section><h2>${tile('folder-git-2', 'xs')}${T('Selected projects', 'Вибрані проєкти')}</h2><ul class="dots">${proj}</ul></section>
+    <section><h2>${tile('wrench', 'xs')}${T('Skills', 'Навички')}</h2>
+      <table class="sk"><tbody>${site.skills.map((s) => `<tr><th scope="row"><span class="sk-h">${tile(s.icon || 'sparkles', 'xs')}${L(s.area)}</span></th><td>${s.items.map(esc).join(' · ')}</td></tr>`).join('')}</tbody></table>
     </section>
     <div class="cv-two">
-      <section><h2>${T('Education', 'Освіта')}</h2><ul class="dots">${cv.education.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
-      <section><h2>${T('Languages', 'Мови')}</h2><ul class="dots">${cv.languages.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
+      <section><h2>${tile('graduation-cap', 'xs')}${T('Education', 'Освіта')}</h2><ul class="dots">${cv.education.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
+      <section><h2>${tile('languages', 'xs')}${T('Languages', 'Мови')}</h2><ul class="dots">${cv.languages.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
     </div>
-    <section><h2>${T('Beyond work', 'Поза роботою')}</h2><ul class="dots">${cv.beyond.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
+    <section><h2>${tile('heart', 'xs')}${T('Beyond work', 'Поза роботою')}</h2><ul class="dots">${cv.beyond.map((x) => `<li>${L(x)}</li>`).join('')}</ul></section>
   </article>
 </main>` + footer('');
 }

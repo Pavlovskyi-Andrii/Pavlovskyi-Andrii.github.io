@@ -118,5 +118,50 @@
     });
   });
 
+
+  // ---------- motion: parallax, reveal on scroll, charts that fill in ----------
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    let ticking = false;
+    const paint = () => { root.style.setProperty('--sy', String(window.scrollY)); ticking = false; };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+
+    const reveal = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    }), { threshold: 0.01 });
+    document.querySelectorAll('.sec > *, .hero > *, .paper > *, .proj, .fcard').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9) return; // already on screen: no flash
+      el.classList.add('rv');
+      reveal.observe(el);
+    });
+
+    // GitHub and training grids start grey; the coloured days fly in from the right, week by week.
+    const play = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      play.unobserve(e.target);
+      requestAnimationFrame(() => e.target.classList.add('play'));
+    }), { threshold: 0.35 });
+    document.querySelectorAll('.hm-grid').forEach((g) => {
+      const cells = [...g.children];
+      const weeks = Math.ceil(cells.length / 7);
+      cells.forEach((c, i) => {
+        const wk = Math.floor(i / 7), dy = i % 7;
+        c.style.setProperty('--d', `${wk * 22 + dy * 9}ms`);
+        c.style.setProperty('--fx', `${(weeks - wk) * 6 + 40}px`);
+        c.style.setProperty('--fy', `${(dy - 3) * 6}px`);
+        c.querySelectorAll('b').forEach((b) => { b.style.setProperty('--d', `${wk * 22 + dy * 9}ms`); b.style.setProperty('--fx', `${(weeks - wk) * 6 + 40}px`); });
+      });
+      g.classList.add('anim');
+      play.observe(g);
+    });
+    document.querySelectorAll('.wcols').forEach((w) => {
+      w.querySelectorAll('.stack').forEach((s, i) => s.style.setProperty('--d', `${i * 45}ms`));
+      w.classList.add('anim');
+      play.observe(w);
+    });
+  }
+
   setLang(lang());
 })();

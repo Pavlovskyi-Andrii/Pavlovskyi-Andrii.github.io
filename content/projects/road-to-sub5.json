@@ -7,8 +7,8 @@
   "status": { "en": "Personal tool · runs on Render", "uk": "Особистий інструмент · працює на Render" },
   "statusKind": "live",
   "tagline": {
-    "en": "Workout data from Garmin straight into a weekly training sheet",
-    "uk": "Дані тренувань із Garmin одразу в тижневий план у Google Таблиці"
+    "en": "A web app that shows your training plan against reality through Google Sheets",
+    "uk": "Веб-застосунок, що візуально зіставляє ваш план тренувань із реальністю через Google Таблиці"
   },
   "summary": {
     "en": "A Flask app that pulls workouts from Garmin Connect, keeps them in SQLite and fills a fixed weekly training sheet with power, pace and heart rate. A web dashboard shows the week at a glance.",

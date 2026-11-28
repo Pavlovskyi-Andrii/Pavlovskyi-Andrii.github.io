@@ -7,7 +7,8 @@ const NAMES = ['bot', 'mic', 'cloud-cog', 'scan-search', 'headphones', 'watch', 
   'external-link', 'code-2', 'send', 'download', 'globe', 'layers', 'git-pull-request', 'calendar-days', 'flame', 'activity',
   'sparkles', 'check', 'folder-git-2', 'list-checks', 'cpu', 'wrench', 'heart', 'sun', 'moon', 'file-text', 'file-user', 'mail',
   'briefcase-business', 'chevron-right', 'footprints', 'bike', 'waves', 'dumbbell', 'trophy', 'medal', 'timer', 'plug-zap',
-  'printer', 'circle-dot', 'git-commit-horizontal', 'table-2', 'user-round', 'clock-3', 'route', 'target'];
+  'printer', 'circle-dot', 'git-commit-horizontal', 'table-2', 'user-round', 'clock-3', 'route', 'target',
+  'graduation-cap', 'languages', 'megaphone', 'terminal', 'radio', 'brain-circuit'];
 const out = {};
 for (const n of NAMES) {
   const svg = readFileSync(join(LS, 'icons', `${n}.svg`), 'utf8')

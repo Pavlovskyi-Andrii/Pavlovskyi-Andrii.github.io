@@ -16,8 +16,8 @@
     "uk": "Київ, Україна · працюю віддалено"
   },
   "pitch": {
-    "en": "I build AI agents, voice tools and business automations, from a working prototype to a product people use. My background is DevOps and cloud infrastructure, so what I build also runs reliably.",
-    "uk": "Створюю AI-агентів, голосові інструменти та автоматизації для бізнесу: від робочого прототипу до продукту, яким користуються. Мій бекграунд — DevOps і хмарна інфраструктура, тож зроблене ще й стабільно працює."
+    "en": "I build AI agents that do real work: they gather data, write, check each other and hand a person only the decisions that matter. I make voice tools that run on your own computer: dictation, read-aloud, voice control. And I automate business processes from a working prototype to a product people use. My background is DevOps and electronics, so what I build also runs reliably — and my direction now is MilTech.",
+    "uk": "Створюю AI-агентів, які виконують реальну роботу: збирають дані, пишуть, перевіряють одне одного й передають людині лише ті рішення, що справді важливі. Роблю голосові інструменти, що працюють прямо на вашому комп'ютері: диктовка, озвучка тексту, керування голосом. Автоматизую бізнес-процеси — від робочого прототипу до продукту, яким користуються. Мій бекграунд — DevOps і електроніка, тож зроблене ще й стабільно працює, а мій напрям зараз — MilTech."
   },
   "contacts": [
     {
@@ -99,8 +99,8 @@
         "uk": "AI-агенти та автоматизація"
       },
       "text": {
-        "en": "Multi-agent pipelines with a human approval step, MCP tools, integrations with Google Sheets, CRMs and APIs.",
-        "uk": "Конвеєри з кількох агентів із кроком затвердження людиною, MCP-інструменти, інтеграції з Google Таблицями, CRM та API."
+        "en": "Teams of AI agents with roles and a human approval step: one gathers data, another writes, a third checks. MCP tools, integrations with Google Sheets, CRMs and APIs, Telegram bots.",
+        "uk": "Команди AI-агентів із ролями та кроком затвердження людиною: один збирає дані, другий пише, третій перевіряє. MCP-інструменти, інтеграції з Google Таблицями, CRM та API, Telegram-боти."
       }
     },
     {
@@ -110,8 +110,8 @@
         "uk": "Голос і локальний AI"
       },
       "text": {
-        "en": "Dictation with whisper.cpp on the user's own computer, offline text-to-speech, voice-first products.",
-        "uk": "Диктовка з whisper.cpp прямо на комп'ютері користувача, озвучка без інтернету, продукти, якими керують голосом."
+        "en": "Dictation with whisper.cpp on the user's own computer, read-aloud with local neural voices (Piper), hotkeys and voice control — no cloud and no account.",
+        "uk": "Диктовка з whisper.cpp прямо на комп'ютері користувача, озвучка тексту локальними нейроголосами (Piper), гарячі клавіші й керування голосом — без хмари й акаунта."
       }
     },
     {
@@ -148,7 +148,8 @@
         "JavaScript (Node.js)",
         "HTML & CSS",
         "Bash"
-      ]
+      ],
+      "icon": "terminal"
     },
     {
       "area": {
@@ -160,7 +161,8 @@
         "MCP",
         "whisper.cpp",
         "Piper TTS (sherpa-onnx)"
-      ]
+      ],
+      "icon": "brain-circuit"
     },
     {
       "area": {
@@ -172,7 +174,8 @@
         "REST APIs",
         "SQLite",
         "Google Sheets API"
-      ]
+      ],
+      "icon": "layers"
     },
     {
       "area": {
@@ -183,7 +186,8 @@
         "Electron",
         "uiohook",
         "koffi (Win32)"
-      ]
+      ],
+      "icon": "cpu"
     },
     {
       "area": {
@@ -198,7 +202,8 @@
         "Docker",
         "GitHub Actions",
         "Render"
-      ]
+      ],
+      "icon": "cloud-cog"
     },
     {
       "area": {
@@ -210,6 +215,22 @@
         "Google Ads",
         "CPA / affiliate",
         "Google Sheets"
+      ],
+      "icon": "megaphone"
+    },
+    {
+      "area": {
+        "en": "UAV / FPV",
+        "uk": "БПЛА / FPV"
+      },
+      "icon": "radio",
+      "items": [
+        "Betaflight",
+        "INAV",
+        "ExpressLRS",
+        "EdgeTX",
+        "Mission Planner",
+        "QGroundControl"
       ]
     },
     {
@@ -218,13 +239,19 @@
         "uk": "Залізо"
       },
       "items": [
+        "FPV 10–15″ assembly",
+        "Soldering (DIP & SMD)",
         "Embedded Linux",
-        "Raspberry Pi",
-        "Soldering (DIP & SMD)"
-      ]
+        "Raspberry Pi"
+      ],
+      "icon": "wrench"
     }
   ],
   "interests": [
+    {
+      "en": "MilTech: UAVs, radio links and video transmission, and how AI and automation can help there",
+      "uk": "MilTech: БПЛА, радіозв'язок і відеопередача — і як тут допоможуть AI та автоматизація"
+    },
     {
       "en": "AI teams that work on their own and ask a human only when it matters",
       "uk": "AI-команди, що працюють самі й кличуть людину лише тоді, коли це справді потрібно"
@@ -239,8 +266,8 @@
     }
   ],
   "tags": {
-    "en": "AI · Automation · DevOps",
-    "uk": "AI · Автоматизація · DevOps"
+    "en": "AI · Automation · DevOps · MilTech",
+    "uk": "AI · Автоматизація · DevOps · MilTech"
   },
   "available": {
     "en": "Open to projects",
@@ -252,12 +279,12 @@
   },
   "headline": {
     "en": [
-      "Agents do the work.",
-      "People make the call."
+      "From idea",
+      "to a working system."
     ],
     "uk": [
-      "Агенти працюють.",
-      "Рішення — за людиною."
+      "Від ідеї —",
+      "до системи, що працює."
     ]
   },
   "sports": {

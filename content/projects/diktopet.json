@@ -13,8 +13,8 @@
   },
   "statusKind": "live",
   "tagline": {
-    "en": "Local voice dictation with a desktop pet, for Windows and macOS",
-    "uk": "Локальна голосова диктовка з питомцем на робочому столі, для Windows і macOS"
+    "en": "Two desktop apps for local voice dictation with a desktop pet: Windows and macOS",
+    "uk": "Два застосунки локальної голосової диктовки з питомцем на робочому столі: для Windows і macOS"
   },
   "summary": {
     "en": "A clean-room recreation of the desktop pet and dictation from Aqua Voice. Speech is recognised on the computer with whisper.cpp: no cloud, no account.",

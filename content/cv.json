@@ -4,8 +4,8 @@
     "uk": "Інженер з AI-інтеграцій та автоматизації · DevOps"
   },
   "summary": {
-    "en": "AI integration and automation engineer with a DevOps background and over ten years of running my own businesses. I take a business process from idea to a working tool: AI agents with a human approval step, voice interfaces, integrations with Google Sheets, CRMs and APIs, and the cloud infrastructure and CI/CD that keep them running.\n\nAs an entrepreneur I ran a holiday home-decoration business for 10 years (my own installation crews, 150+ houses), a custom furniture business, and for 3 years an Uber partner fleet that connected 1,500 cars to the platform. I also bring digital marketing: Facebook Ads, Google Ads and CPA / affiliate marketing, two advertising certificates, and confident Google Sheets.",
-    "uk": "Інженер з AI-інтеграцій та автоматизації з бекграундом у DevOps і понад десятьма роками власного бізнесу. Доводжу бізнес-процес від ідеї до робочого інструмента: AI-агенти з кроком затвердження людиною, голосові інтерфейси, інтеграції з Google Таблицями, CRM та API, а також хмарна інфраструктура й CI/CD, на яких усе це працює.\n\nЯк підприємець 10 років вів бізнес з новорічного оформлення будинків (власні бригади монтажників, 150+ будинків), бізнес з виготовлення меблів і 3 роки — партнерство з Uber, у межах якого підключили до платформи 1 500 автомобілів. Також маю досвід digital-маркетингу: реклама у Facebook і Google, CPA / affiliate-маркетинг, два сертифікати з реклами, впевнена робота з Google Таблицями."
+    "en": "AI integration and automation engineer with a background in DevOps and electronics and over ten years of running my own businesses. I take an idea to a working tool: AI agents with a human approval step, voice interfaces, integrations with Google Sheets, CRMs and APIs, and the cloud infrastructure and CI/CD that keep them running.\n\nMy direction is MilTech. I work at a defence-tech company and want to put all of my experience to work there: UAV assembly and setup, electronics, radio links and video transmission, programming, automation and AI.\n\nAs an entrepreneur I ran Ogni, a holiday illumination business, for 10 years (my own installation crews, 150+ houses); Wardian, custom furniture and soft wall panels; UberUp, an Uber partner that connected 1,500 cars in 3 years; and Intelligent Media, an affiliate marketing agency. Digital marketing: Facebook Ads, Google Ads, CPA / affiliate, two advertising certificates, confident Google Sheets.",
+    "uk": "Інженер з AI-інтеграцій та автоматизації з бекграундом у DevOps і електроніці та понад десятьма роками власного бізнесу. Доводжу ідею до робочого інструмента: AI-агенти з кроком затвердження людиною, голосові інтерфейси, інтеграції з Google Таблицями, CRM та API, а також хмарна інфраструктура й CI/CD, на яких усе це працює.\n\nМій напрям — MilTech. Працюю у військово-технічній компанії і хочу реалізувати тут усі свої навички: збирання й налаштування БПЛА, електроніку, радіозв'язок і відеопередачу, програмування, автоматизацію та AI.\n\nЯк підприємець 10 років вів «Огні» — новорічну ілюмінацію будинків (власні бригади монтажників, 150+ будинків); Wardian — меблі та м'які стінові панелі на замовлення; UberUp — партнерство з Uber, 1 500 підключених авто за 3 роки; Intelligent Media — агенцію affiliate-маркетингу. Digital-маркетинг: Facebook Ads, Google Ads, CPA / affiliate, два сертифікати з реклами, впевнена робота з Google Таблицями."
   },
   "experience": [
     {
@@ -23,10 +23,18 @@
       },
       "items": {
         "en": [
-          "Started as an assembly technician; now a multi-skilled technician (current role)."
+          "Not just assembly: an electrical-engineering background (technical college of electronic devices) and an understanding of the whole system — airframe, power, soldering, radio link and video transmission.",
+          "Assembly and soldering of 10–15″ FPV drones: frame, ESC, flight controller, receiver, VTX.",
+          "Flashing and tuning flight controllers: Betaflight Configurator, INAV Configurator; receivers and radios: ExpressLRS Configurator, EdgeTX.",
+          "Waypoint missions and flight plans: Mission Planner, QGroundControl.",
+          "Radio link (ELRS, TX/RX) and video transmission (VTX): setup, diagnostics and troubleshooting."
         ],
         "uk": [
-          "Почав як технік-конструктор зі збірки; зараз — майстер-універсал (поточна посада)."
+          "Не лише збирання: електротехнічний бекграунд (технікум електронних приладів) і розуміння всієї системи — конструкція, живлення, пайка, радіозв'язок і відеопередача.",
+          "Збирання й пайка FPV-дронів 10–15″: рама, ESC, польотний контролер, приймач, VTX.",
+          "Прошивка й налаштування польотних контролерів: Betaflight Configurator, INAV Configurator; приймачі та пульти — ExpressLRS Configurator, EdgeTX.",
+          "Маршрутні місії та польотні плани: Mission Planner, QGroundControl.",
+          "Радіозв'язок (ELRS, TX/RX) і відеопередача (VTX): налаштування, діагностика, усунення несправностей."
         ]
       }
     },
@@ -36,8 +44,8 @@
         "uk": "Інженер з AI-інтеграцій та автоматизації"
       },
       "org": {
-        "en": "Independent · freelance",
-        "uk": "Самостійна практика · фриланс"
+        "en": "Freelance and own projects in my spare time",
+        "uk": "Фриланс і власні проєкти у вільний від роботи час"
       },
       "period": {
         "en": "2025 – now",
@@ -46,19 +54,19 @@
       "items": {
         "en": [
           "**FactoryOS** — an AI content-production system: 12 AI workers, an 8-stage pipeline and a human approval gate; 1,100+ commits since October 2026.",
-          "**DiktoPet** — offline voice dictation for Windows and macOS (Electron, whisper.cpp) with CI release builds and 98 automated tests; a clean-room reconstruction of a commercial app's behaviour.",
-          "**MyCast** — a configurator for a personal daily podcast: 10 categories, 93 topics, 3 languages.",
+          "**DiktoPet** — two desktop apps for offline voice dictation, for Windows and macOS (Electron, whisper.cpp) with CI release builds and 98 automated tests; a clean-room reconstruction of a commercial app's behaviour.",
+          "**MyCast** — a web app that builds a podcast around the listener's priority topics: 10 categories, 93 topics, 3 languages.",
           "Stock reporting for a retailer with 30+ suppliers: a separate portal for each supplier, built on the API.",
           "Payroll statement exports for an Uber partner company: less manual work and a lower risk of duplicate or incorrect payouts.",
-          "**Road to SUB5** — Garmin workouts synced into a Google Sheets training plan (Flask, SQLite, Render)."
+          "**Road to SUB5** — a web app that shows your training plan against reality through Google Sheets; workouts sync from Garmin (Flask, SQLite, Render)."
         ],
         "uk": [
           "**FactoryOS** — система виробництва контенту з AI: 12 AI-воркерів, конвеєр із 8 етапів і затвердження людиною; 1 100+ комітів з жовтня 2026.",
-          "**DiktoPet** — офлайн-диктовка голосом для Windows і macOS (Electron, whisper.cpp) зі збіркою релізів у CI та 98 автотестами; clean-room відтворення поведінки комерційної програми.",
-          "**MyCast** — конфігуратор персонального щоденного подкасту: 10 категорій, 93 теми, 3 мови.",
+          "**DiktoPet** — два застосунки офлайн-диктовки голосом — для Windows і macOS (Electron, whisper.cpp) зі збіркою релізів у CI та 98 автотестами; clean-room відтворення поведінки комерційної програми.",
+          "**MyCast** — веб-застосунок, що формує подкаст для користувача за його пріоритетними темами: 10 категорій, 93 теми, 3 мови.",
           "Звітність по залишках для рітейлера з 30+ постачальниками: окремий портал для кожного постачальника через API.",
           "Вивантаження платіжних відомостей для партнера Uber: менше ручної роботи й нижчий ризик подвійних або хибних виплат.",
-          "**Road to SUB5** — тренування з Garmin автоматично потрапляють у план у Google Таблиці (Flask, SQLite, Render)."
+          "**Road to SUB5** — веб-застосунок, що візуально зіставляє план тренувань із реальністю через Google Таблиці; тренування підтягуються з Garmin (Flask, SQLite, Render)."
         ]
       }
     },
@@ -100,12 +108,64 @@
     },
     {
       "title": {
-        "en": "Founder · Uber partner fleet",
+        "en": "Founder · custom furniture and soft wall panels",
+        "uk": "Засновник · меблі та м'які стінові панелі"
+      },
+      "org": {
+        "en": "Wardian · wardian.com.ua",
+        "uk": "Wardian · wardian.com.ua"
+      },
+      "period": {
+        "en": "2020 – 2022",
+        "uk": "2020 – 2022"
+      },
+      "items": {
+        "en": [
+          "Made-to-order furniture and soft wall panels.",
+          "Tools: a CRM, Excel spreadsheets, AutoCAD for drawings."
+        ],
+        "uk": [
+          "Виготовлення меблів і м'яких стінових панелей на замовлення.",
+          "Інструменти: CRM, Excel-таблиці, AutoCAD для креслень."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Affiliate marketing",
+        "uk": "Affiliate-маркетинг"
+      },
+      "org": {
+        "en": "Intelligent Media · affiliate marketing agency",
+        "uk": "Intelligent Media · агенція affiliate-маркетингу"
+      },
+      "period": {
+        "en": "2019 – 2020",
+        "uk": "2019 – 2020"
+      },
+      "items": {
+        "en": [
+          "Found affiliates and traffic sources and sold them advertising offers (CPA).",
+          "Set up and ran Facebook Ads and Google Ads campaigns.",
+          "Two advertising certificates: Internet marketing; Online advertising technologies.",
+          "Confident user of Google Sheets."
+        ],
+        "uk": [
+          "Пошук афіліатів і джерел трафіку, продаж їм рекламних офферів (CPA).",
+          "Налаштування й ведення реклами у Facebook Ads і Google Ads.",
+          "Два сертифікати з реклами: інтернет-маркетинг; рекламні технології в інтернеті.",
+          "Впевнена робота з Google Таблицями."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Founder · Uber partner",
         "uk": "Засновник · партнер Uber"
       },
       "org": {
-        "en": "Own business",
-        "uk": "Власний бізнес"
+        "en": "UberUp · uberup.com.ua",
+        "uk": "UberUp · uberup.com.ua"
       },
       "period": {
         "en": "3 years",
@@ -114,7 +174,7 @@
       "items": {
         "en": [
           "Connected 1,500 cars to the Uber platform in 3 years.",
-          "Ran driver and vehicle onboarding to the platform."
+          "Onboarding of drivers and vehicles to the platform."
         ],
         "uk": [
           "За 3 роки підключили до платформи Uber 1 500 автомобілів.",
@@ -124,12 +184,12 @@
     },
     {
       "title": {
-        "en": "Founder · holiday home decoration",
-        "uk": "Засновник · новорічне оформлення будинків"
+        "en": "Founder · holiday home illumination",
+        "uk": "Засновник · новорічна ілюмінація будинків"
       },
       "org": {
-        "en": "Own business",
-        "uk": "Власний бізнес"
+        "en": "Ogni · Kyiv",
+        "uk": "Огні · Київ"
       },
       "period": {
         "en": "10 years",
@@ -137,62 +197,12 @@
       },
       "items": {
         "en": [
-          "Holiday decoration of private houses with own installation crews.",
-          "150+ houses installed over 10 years."
+          "Holiday lighting and decoration of private houses with my own installation crews.",
+          "150+ houses decorated over 10 years."
         ],
         "uk": [
-          "Новорічне оформлення приватних будинків власними бригадами монтажників.",
-          "За 10 років змонтовано оформлення на 150+ будинках."
-        ]
-      }
-    },
-    {
-      "title": {
-        "en": "Founder · custom furniture",
-        "uk": "Засновник · виготовлення меблів"
-      },
-      "org": {
-        "en": "Own business",
-        "uk": "Власний бізнес"
-      },
-      "period": {
-        "en": "",
-        "uk": ""
-      },
-      "items": {
-        "en": [
-          "Custom furniture making."
-        ],
-        "uk": [
-          "Виготовлення меблів на замовлення."
-        ]
-      }
-    },
-    {
-      "title": {
-        "en": "Digital marketing",
-        "uk": "Digital-маркетинг"
-      },
-      "org": {
-        "en": "Own businesses",
-        "uk": "Власні бізнеси"
-      },
-      "period": {
-        "en": "",
-        "uk": ""
-      },
-      "items": {
-        "en": [
-          "Setting up and running Facebook Ads and Google Ads campaigns.",
-          "CPA and affiliate marketing.",
-          "Two advertising certificates: Internet marketing; Online advertising technologies.",
-          "Confident user of Google Sheets."
-        ],
-        "uk": [
-          "Налаштування й ведення реклами у Facebook Ads і Google Ads.",
-          "CPA та affiliate-маркетинг.",
-          "Два сертифікати з реклами: інтернет-маркетинг; рекламні технології в інтернеті.",
-          "Впевнена робота з Google Таблицями."
+          "Новорічне освітлення й оформлення приватних будинків власними бригадами монтажників.",
+          "За 10 років оформлено 150+ будинків."
         ]
       }
     }
