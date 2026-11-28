@@ -276,6 +276,19 @@
         }
       },
       {
+        "icon": "bike",
+        "title": {
+          "en": "Kyiv Sotka",
+          "uk": "Київська сотка"
+        },
+        "value": "3:02",
+        "date": "2026-08-30",
+        "note": {
+          "en": "100 km bike race",
+          "uk": "Велогонка на 100 км"
+        }
+      },
+      {
         "icon": "medal",
         "title": {
           "en": "Half marathon",
