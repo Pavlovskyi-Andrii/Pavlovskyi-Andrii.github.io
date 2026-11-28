@@ -93,6 +93,8 @@ def main() -> int:
                     if m:
                         found[key] = m.group(1)
                 print(f"garmin: recovered fields {sorted(found)}")
+                shape = re.sub(r"[A-Za-z]", "a", re.sub(r"[0-9]", "9", tokens))  # structure only, no secret letters
+                print(f"garmin: token shape head={shape[:40]!r} tail={shape[-60:]!r}")
                 found.setdefault("di_client_id", "GARMIN_CONNECT_MOBILE_ANDROID_DI")
                 tokens = json.dumps(found)
         api = Garmin(email, password) if (email and password) else Garmin()
