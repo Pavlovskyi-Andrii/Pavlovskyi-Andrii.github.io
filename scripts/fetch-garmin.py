@@ -76,7 +76,8 @@ def main() -> int:
     try:
         if tokens:
             import re
-            tokens = re.sub(r"\s+", "", tokens)  # a terminal copy can wrap long tokens; the JSON has no real spaces
+            # a terminal copy can wrap long tokens and Windows can add a BOM; the JSON is plain ASCII without spaces
+            tokens = re.sub(r"[^\x21-\x7e]", "", tokens)
             if "'" in tokens and '"' not in tokens:  # Python dict printed instead of JSON
                 tokens = tokens.replace("'", '"')
             if not tokens.startswith("{"):  # pasted without the outer braces
