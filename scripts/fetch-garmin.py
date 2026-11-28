@@ -75,13 +75,17 @@ def main() -> int:
     lib_log.setLevel(logging.DEBUG)
     try:
         if tokens:
+            import re
+            tokens = re.sub(r"\s+", "", tokens)  # a terminal copy can wrap long tokens; the JSON has no real spaces
+            if "'" in tokens and '"' not in tokens:  # Python dict printed instead of JSON
+                tokens = tokens.replace("'", '"')
             if not tokens.startswith("{"):  # pasted without the outer braces
                 tokens = "{" + tokens.rstrip().rstrip(",") + "}"
             try:
                 keys = sorted(json.loads(tokens))
                 print(f"garmin: GARMIN_TOKENS is JSON with keys {keys}")
-            except ValueError:
-                print(f"garmin: GARMIN_TOKENS is not valid JSON (length {len(tokens)}, starts with {tokens[:1]!r})")
+            except ValueError as err:
+                print(f"garmin: GARMIN_TOKENS is not valid JSON (length {len(tokens)}): {err.msg} at char {err.pos}")
         api = Garmin(email, password) if (email and password) else Garmin()
         api.login(tokens or str(pathlib.Path("~/.garminconnect").expanduser()))
         end = dt.date.today()
