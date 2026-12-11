@@ -33,6 +33,9 @@ const icon = (n) => icons[n] || '';
 const T = (en, uk) => L({ en, uk });
 const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmtUk = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/,/g, ' ').replace('.', ',');
+// Ukrainian plural: 1 зроблений продукт, 2–4 зроблених продукти, 5+ зроблених продуктів
+const ukProducts = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'зроблений продукт'
+  : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'зроблених продукти' : 'зроблених продуктів');
 const N = (n, d = 0) => (fmt(n, d) === fmtUk(n, d) ? fmt(n, d) : T(fmt(n, d), fmtUk(n, d)));
 
 const MON = {
@@ -406,7 +409,7 @@ function hero() {
       <span class="avail"><i></i>${L(site.available)}</span>
       <dl class="pstats">
         <div><dd>${N(ACT.total)}</dd><dt>${T('GitHub contributions', 'внесків на GitHub')}</dt></div>
-        <div><dd>${projects.length}</dd><dt>${T('products built', 'зроблених продукти')}</dt></div>
+        <div><dd>${projects.length}</dd><dt>${T('products built', ukProducts(projects.length))}</dt></div>
         ${ironman ? `<div><dd>${esc(ironman.value)}</dd><dt>${L(ironman.title)}</dt></div>` : ''}
       </dl>
       <nav class="pmenu" aria-label="${esc('Résumé and contacts')}">${menu}</nav>

@@ -1,0 +1,77 @@
+{
+  "slug": "speed-drone",
+  "order": 5,
+  "title": "Speed Drone v3",
+  "icon": "printer",
+  "period": { "en": "Dec 2026", "uk": "грудень 2026" },
+  "status": { "en": "In development · CAD and 3D teardown", "uk": "У розробці · CAD і 3D-розбір" },
+  "statusKind": "dev",
+  "tagline": {
+    "en": "A 12S speed quad tail-sitter, rebuilt from a video into a 3D-printable airframe with a step-by-step 3D teardown",
+    "uk": "Швидкісний квадрокоптер-tail-sitter на 12S, відтворений за відео у вигляді корпусу під 3D-друк з покроковим 3D-розбором"
+  },
+  "summary": {
+    "en": "A quadcopter that takes off standing on its tail and flies nose-first like a rocket. I took a short video, reverse-engineered the layout and built a parametric CadQuery model: 8 printed parts, bayonet joints and no interference between parts or components. The project page takes the drone apart in 8 steps in the browser, explains why each component was chosen and what can replace it, and has a 12S energy calculator.",
+    "uk": "Квадрокоптер, який стартує стоячи на хвості й летить носом уперед, як ракета. За коротким відео я відновив компоновку і зробив параметричну модель у CadQuery: 8 друкованих деталей, байонетні стики, жодних перетинів між деталями і компонентами. Сторінка проєкту розбирає апарат у браузері за 8 кроків, пояснює, чому вибрано кожен компонент і чим його замінити, і має калькулятор енергетики 12S."
+  },
+  "links": [
+    { "kind": "site", "label": { "en": "3D teardown and review", "uk": "3D-розбір і ревю" }, "url": "https://pavlovskyi-andrii.github.io/speed-drone/" },
+    { "kind": "releases", "label": { "en": "STL, STEP and source", "uk": "STL, STEP і джерело" }, "url": "https://pavlovskyi-andrii.github.io/speed-drone/speed-drone-v3.zip" }
+  ],
+  "stack": ["CadQuery", "Python", "three.js", "WebGL", "Playwright", "ArduPilot", "PA6-CF", "FDM"],
+  "facts": [
+    { "value": "548 mm", "label": { "en": "length, 100 mm fuselage", "uk": "довжина, фюзеляж Ø100 мм" } },
+    { "value": "12S", "label": { "en": "up to ~330 A from 2 × 6S", "uk": "до ~330 А з 2 × 6S" } },
+    { "value": "8", "label": { "en": "printed parts, no supports", "uk": "друкованих деталей без підтримок" } },
+    { "value": "8", "label": { "en": "steps in the 3D teardown", "uk": "кроків у 3D-розборі" } }
+  ],
+  "images": {
+    "cover": { "en": "Step-by-step 3D teardown on the project page", "uk": "Покроковий 3D-розбір на сторінці проєкту" },
+    "scheme": { "en": "Cutaway: ESC cassette, batteries, avionics and the nose camera", "uk": "Розріз: касета ESC, акумулятори, авіоніка і камера в носі" }
+  },
+  "sections": [
+    {
+      "title": { "en": "The idea", "uk": "Ідея" },
+      "body": {
+        "en": "An ordinary quadcopter speeds up by tilting, so at 500 km/h it would fly almost sideways into the air. A tail-sitter points its motors along the body: it stands on its tail at launch and then flies nose-first, with thrust along the fuselage. The source was a short video with a few published sizes and no CAD files, so the airframe is my own design built around those numbers.",
+        "uk": "Звичайний квадрокоптер розганяється нахилом, тож на 500 км/год він летів би майже боком до потоку. У tail-sitter мотори дивляться вздовж корпусу: на старті він стоїть на хвості, а далі летить носом уперед, і тяга йде вздовж фюзеляжу. Джерелом було коротке відео з кількома опублікованими розмірами і без CAD-файлів, тому корпус я спроєктував сам під ці цифри."
+      }
+    },
+    {
+      "title": { "en": "What I built", "uk": "Що зроблено" },
+      "items": {
+        "en": [
+          "A parametric CadQuery model: battery, board and prop sizes are variables, and every part rebuilds from them.",
+          "8 printed parts with bayonet joints, a removable ESC cassette that forms a cooling tunnel, X-pylons with carbon spars, and a launch stand.",
+          "The author's 5 custom boards replaced with off-the-shelf parts: APD 120F3 ESCs, Matek H743 with FCHUB-12S, an M9N GNSS on DroneCAN, a ±5 psi airspeed sensor.",
+          "A DJI O4 Air Unit Pro camera in the clear nose behind a flat polycarbonate window, with the pitot tube moved to a strut below.",
+          "Automated checks: every part is one solid, no part intersects another part or a component, and every STL is watertight.",
+          "A three.js page that takes the drone apart in 8 steps, with X-ray, a section cut, callouts and a card for every part you click."
+        ],
+        "uk": [
+          "Параметрична модель у CadQuery: розміри АКБ, плат і гвинтів — змінні, і всі деталі перебудовуються з них.",
+          "8 друкованих деталей з байонетними стиками, знімна касета ESC, що утворює тунель охолодження, X-пілони з карбоновими лонжеронами і стартовий стіл.",
+          "5 власних плат автора замінено серійними: ESC APD 120F3, Matek H743 з FCHUB-12S, GNSS M9N на DroneCAN, датчик швидкості на ±5 psi.",
+          "Камера DJI O4 Air Unit Pro у прозорому носі за плоским вікном з полікарбонату, а трубку Прандтля перенесено на пілончик під носом.",
+          "Автоматичні перевірки: кожна деталь — одне тіло, жодна не перетинається з іншою чи з компонентом, усі STL герметичні.",
+          "Сторінка на three.js розбирає апарат за 8 кроків: рентген, розріз, підписи і картка для кожної деталі, на яку клацнути."
+        ]
+      }
+    },
+    {
+      "title": { "en": "Inside", "uk": "Що всередині" },
+      "image": "scheme",
+      "body": {
+        "en": "From tail to nose: four ESCs in a cooled tunnel and a capacitor board, two 6S packs in series, a sled with the flight controller, power board, video unit and GNSS, and the camera in the clear nose. The heavy batteries sit forward so the centre of mass stays ahead of the pylons, which then work like the fins of an arrow.",
+        "uk": "Від хвоста до носа: чотири ESC в обдуваному тунелі і плата конденсаторів, два 6S-пакети послідовно, салазки з польотним контролером, платою живлення, відеомодулем і GNSS, і камера в прозорому носі. Важкі АКБ стоять ближче до носа, щоб центр мас був попереду пілонів і ті працювали як оперення стріли."
+      }
+    },
+    {
+      "title": { "en": "What is still open", "uk": "Що ще відкрите" },
+      "body": {
+        "en": "Propellers are the main open item: the design needs 6-inch props with an 11–12 inch pitch rated for about 40,000 rpm. Pylon flutter at 160 m/s is not tested yet. The page lists every risk with its level, and the full engineering review is in the download.",
+        "uk": "Головне відкрите питання — пропелери: потрібні 6″ гвинти з кроком 11–12″, розраховані на ~40 тис. об/хв. Флатер пілонів на 160 м/с ще не перевірено. На сторінці кожен ризик має рівень, а повний інженерний розбір є в архіві."
+      }
+    }
+  ]
+}

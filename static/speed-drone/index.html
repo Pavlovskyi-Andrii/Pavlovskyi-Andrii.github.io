@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Drone v3 — 12S tail-sitter під 3D-друк · розбір і 3D-модель</title>
+<meta name="description" content="Реконструкція швидкісного квадрокоптера-«ракети» 12S: корпус із 8 друкованих деталей, покроковий 3D-розбір, обґрунтування компонентів, енергетика, збирання і ризики.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speed Drone v3 — 12S tail-sitter під 3D-друк">
+<meta property="og:description" content="Покроковий 3D-розбір, обґрунтування компонентів, енергетика 12S і файли для друку.">
+<meta property="og:image" content="https://pavlovskyi-andrii.github.io/img/projects/speed-drone/cover-dark.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M6 22 26 10M10 24l16-10' stroke='%236ea0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://pavlovskyi-andrii.github.io/#projects"><span class="ar">←</span> Портфоліо</a>
+  <nav class="nav" aria-label="Розділи">
+    <a href="#teardown">3D-розбір</a><a href="#concept">Концепція</a><a href="#energy">Енергетика</a><a href="#components">Компоненти</a>
+    <a href="#mass">Маса</a><a href="#print">Друк</a><a href="#assembly">Збирання</a><a href="#review">Ревю</a><a href="#files">Файли</a>
+  </nav>
+  <button class="ib" id="theme" type="button" aria-label="Змінити тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Hardware · CAD · реверс-інжиніринг <span class="tag">v3 · у розробці</span></div>
+  <h1 class="display">Speed Drone <em>v3</em></h1>
+  <p class="lead">Швидкісний квадрокоптер-«ракета» на 12S, відтворений за роликом gopcb і доведений до збирання. Він стартує вертикально з хвоста і летить носом уперед, як ракета. Корпус складається з 8 друкованих деталей. Нижче можна розібрати апарат по кроках і подивитися, що всередині, а також прочитати, чому вибрано саме ці компоненти.</p>
+  <dl class="facts">
+    <div class="glass"><dd>548 мм</dd><dt>довжина, Ø фюзеляжу 100 мм</dt></div>
+    <div class="glass"><dd>12S</dd><dt>2 × 6S послідовно, до ~330 А</dt></div>
+    <div class="glass"><dd>4 × 3115</dd><dt>T-Motor Velox 900KV, гвинти 6″</dt></div>
+    <div class="glass"><dd>≈ 2,5 кг</dd><dt>злітна маса, оцінка</dt></div>
+    <div class="glass"><dd>8</dd><dt>друкованих деталей без підтримок</dt></div>
+    <div class="glass"><dd>4K/120</dd><dt>камера DJI O4 Pro в носі</dt></div>
+  </dl>
+  <div class="cta"><a class="btn" href="#teardown">Розібрати в 3D</a><a class="btn ghost" href="#components">Чому ці компоненти</a><a class="btn ghost" href="speed-drone-v3.zip" download>Завантажити STL і STEP</a></div>
+</div></section>
+
+<section class="sec" id="teardown"><div class="wrap">
+  <div class="sh"><span class="n">01</span><h2 class="display">Покроковий розбір</h2>
+    <p>Виберіть крок у списку. Модель сама розбирається, а деталі, яких крок не стосується, стають напівпрозорими. Клацніть будь-яку деталь, щоб дізнатися, що це і навіщо. «Рентген» робить корпус прозорим, «Розріз» знімає ближню половину.</p></div>
+  <div class="stage">
+    <div class="rail glass" id="rail" role="list"></div>
+    <div class="viewer glass" id="viewer">
+      <canvas id="cv" aria-label="3D-модель квадрокоптера: перетягніть, щоб обертати"></canvas>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <div class="load" id="load">Завантаження моделі…</div>
+      <div class="hint"><span id="stepno">Крок 0 з 7</span><span class="hk">Тягніть: обертання · колесо: масштаб · клік: деталь</span></div>
+      <div class="vtools">
+        <button class="tb" id="prev" type="button" aria-label="Попередній крок">←</button><button class="tb" id="next" type="button">Далі →</button>
+        <button class="tb" id="play" type="button" aria-pressed="false">▶ Авто</button>
+        <span class="sp"></span>
+        <button class="tb" id="xray" type="button" aria-pressed="false">Рентген</button>
+        <button class="tb" id="cut" type="button" aria-pressed="false">Розріз</button>
+        <button class="tb" id="labels" type="button" aria-pressed="true">Підписи</button>
+        <button class="tb" id="fit" type="button">Вписати</button>
+      </div>
+    </div>
+    <aside class="side glass">
+      <div><h3 id="st-t"></h3><p class="sd" id="st-d" style="margin:8px 0 0"></p></div>
+      <ul id="st-l"></ul>
+      <div class="card" id="info" hidden><div class="k">Вибрана деталь</div><h4 id="in-t"></h4><p id="in-d"></p><div class="kv" id="in-kv"></div></div>
+      <div class="card"><div class="k">Усі деталі</div><div class="plist" id="plist"></div></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="concept"><div class="wrap">
+  <div class="sh"><span class="n">02</span><h2 class="display">Чому така конструкція</h2>
+    <p>Кожне рішення в компоновці випливає з однієї мети: летіти якомога швидше по прямій і не розвалитися. Ось як це перетворюється на форму.</p></div>
+  <div class="grid3">
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/></svg></div>
+      <h3>Tail-sitter: тяга вздовж осі</h3><p>Звичайний квадрокоптер розганяється нахилом. На 500 км/год він летів би майже боком до потоку, і рама створювала б величезний опір. Тут мотори дивляться вздовж фюзеляжу: на старті апарат стоїть на хвості, а в польоті лягає носом уперед, і тяга працює як у ракети.</p></div>
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M2 12v0M22 12"/></svg></div>
+      <h3>Труба Ø100 і оживальний ніс</h3><p>100 мм — найменший діаметр, у який стають два 6S-пакети пліч-о-пліч разом із силовими дротами. Труба легко друкується, а оживальний ніс дає малий хвильовий і профільний опір. Мідель фюзеляжу — лише 79 см².</p></div>
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>X-пілони — це і рама, і оперення</h3><p>Пілони виносять мотори на 135 мм від осі, щоб 6″ гвинти не затінювались фюзеляжем. Водночас це хвостове оперення: центр тиску лежить позаду центру мас (запас ~120 мм), тож у горизонтальному польоті апарат стійкий, як оперена стріла.</p></div>
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+      <h3>Байонети замість гвинтів</h3><p>Секції з'єднуються поворотом на 30° і фіксуються одним гвинтом M2. Щоб дістати АКБ, досить викрутити один гвинт і повернути ніс: це хвилина роботи. Співвісність секцій тримає довга посадкова поверхня, а не гвинти.</p></div>
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4v10.5a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg></div>
+      <h3>Холодний тунель для ESC</h3><p>Чотири ESC стоять квадратом і утворюють тунель. Повітря заходить через NACA-забірники під пілонами і виходить через відкритий хвіст. Через кожен ESC іде до 83 А, тому без обдуву вони перегріються за секунди.</p></div>
+    <div class="box glass"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+      <h3>Прозорий ніс: радіо, GNSS і камера</h3><p>Вуглеволокно в PA6-CF екранує сигнали. Тому ніс друкується з прозорого PETG: крізь нього бачать GNSS і антена приймача, а камера дивиться крізь плоске вікно з полікарбонату. Важкі АКБ стоять ближче до носа, щоб центр мас був попереду пілонів.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="energy"><div class="wrap">
+  <div class="sh"><span class="n">03</span><h2 class="display">Енергетика: чому 12S</h2>
+    <p>Зрушуйте повзунки, щоб побачити, що відбувається з тиском, струмом і кінцями лопатей на різних швидкостях. Опір і ККД — оцінки: їх підтверджують лише телеметрією реального польоту.</p></div>
+  <div class="calc">
+    <div class="inputs glass">
+      <div class="inp"><label for="c-v">Швидкість <b id="c-v-o"></b></label><input type="range" id="c-v" min="100" max="700" step="10" value="580"></div>
+      <div class="inp"><label for="c-d">Діаметр гвинта <b id="c-d-o"></b></label><input type="range" id="c-d" min="5" max="7" step="0.5" value="6"></div>
+      <div class="inp"><label for="c-p">Крок гвинта <b id="c-p-o"></b></label><input type="range" id="c-p" min="5" max="14" step="0.5" value="12.5"></div>
+      <div class="inp"><label for="c-cda">CdA, опір апарата <b id="c-cda-o"></b></label><input type="range" id="c-cda" min="20" max="60" step="1" value="30"></div>
+      <div class="inp"><label for="c-s">Батарея <b id="c-s-o"></b></label><input type="range" id="c-s" min="6" max="12" step="6" value="12"></div>
+      <p class="small muted" style="margin:0">Константи: KV 900, повітря 1,225 кг/м³, проковзування гвинта 15 %, повний ККД гвинт × мотор × ESC 0,6, напруга під навантаженням 3,6 В на банку, ємність 2200 мА·год, з неї використовується 80 %.</p>
+    </div>
+    <div class="outs" id="outs"></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box glass"><h3>Чому не 6S</h3><p>Під час розгону апарат бере ~14,6 кВт. На 12S це ~330 А, на 6S було б ~660 А. Втрати в дротах, роз'ємах і MOSFET ростуть як I²R: подвоєний струм дає вчетверо більше тепла. Такий струм не витримають ні роз'єми, ні 14 AWG фази, ні ESC.</p></div>
+    <div class="box glass"><h3>Чому датчик на 5 psi</h3><p>На 580 км/год динамічний тиск ≈ 15,9 кПа (2,3 psi). Поширений датчик MS4525DO на 1 psi (напр. Matek ASPD-4525) впирається в стелю вже на ~100 м/с. Тому треба диференційний датчик на ±5 psi, як Honeywell SSC в оригіналі.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="components"><div class="wrap">
+  <div class="sh"><span class="n">04</span><h2 class="display">Компоненти і чому саме вони</h2>
+    <p>Автор оригіналу розвів 5 власних плат. У v3 їх замінено серійними модулями тих самих класів, щоб апарат можна було зібрати без виготовлення плат. Для кожного вузла вказано, що стояло в оригіналі, що вибрано у v3, чому, і чим можна замінити.</p></div>
+  <div class="glass scroll"><table class="ctable">
+    <thead><tr><th>Вузол</th><th>Оригінал (gopcb)</th><th>v3</th><th>Чому так · чим замінити</th></tr></thead>
+    <tbody id="ctab"></tbody>
+  </table></div>
+</div></section>
+
+<section class="sec" id="mass"><div class="wrap">
+  <div class="sh"><span class="n">05</span><h2 class="display">Бюджет маси</h2>
+    <p>Друковані деталі пораховано з CAD-об'єму. Решта — паспортні дані або оцінки (заштриховано). В оригіналі 2,6 кг, у v3 виходить близько 2,5 кг.</p></div>
+  <div class="mass glass" id="massbox"></div>
+</div></section>
+
+<section class="sec" id="print"><div class="wrap">
+  <div class="sh"><span class="n">06</span><h2 class="display">Друк</h2>
+    <p>Жодна деталь не потребує підтримок. Для PA6-CF потрібне загартоване сопло 0,6 мм і сушіння філаменту. Нагадаю: ніс друкується лише з прозорого PETG або PC без вуглеволокна.</p></div>
+  <div class="glass scroll"><table>
+    <thead><tr><th>№</th><th>Деталь</th><th>Матеріал</th><th>Орієнтація і налаштування</th><th class="n">Об'єм, см³</th><th class="n">≈ Маса, г</th></tr></thead>
+    <tbody id="ptab"></tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">Маса — оцінка: 4 периметри, 40 % гіроїд, PA6-CF 1,2 г/см³, PETG 1,27 г/см³. Хвіст потребує столу від 240 × 240 мм.</p>
+</div></section>
+
+<section class="sec" id="assembly"><div class="wrap">
+  <div class="sh"><span class="n">07</span><h2 class="display">Збирання</h2>
+    <p>Порядок — від хвоста до носа. Кроки 3D-розбору вище показують те саме у зворотному порядку.</p></div>
+  <ol class="steps">
+    <li class="glass"><b>Касета ESC</b>Вплавте 4 вставки M3 у кільце касети. Вставте 4 ESC у пази стійок радіаторами назовні.</li>
+    <li class="glass"><b>Плата конденсаторів</b>Прикрутіть рамку CAP до торців стійок. Поставте плату на стійки 8 мм і припаяйте силові виводи ESC.</li>
+    <li class="glass"><b>Мотори і лонжерони</b>Закріпіть мотори на гондолах (пази від Ø19 до 19 × 19). Проведіть карбонові прутки Ø3 крізь пілони, а фазні дроти — каналами в пілонах у хвостову трубу.</li>
+    <li class="glass"><b>Касета в хвіст</b>Припаяйте фази до ESC, поки касета зовні. Засуньте касету в хвіст знизу і закріпіть 4 гвинтами M3 крізь стінку.</li>
+    <li class="glass"><b>Середня секція</b>Надіньте її на хвостовик байонета, поверніть на 30° і застопоріть гвинтом M2.</li>
+    <li class="glass"><b>Акумулятори</b>Покладіть два 6S у ложемент, стягніть липучкою й опустіть у середню секцію. Силовий кабель 8 AWG іде вниз до CAP. Роз'єм — AS150U або QS8.</li>
+    <li class="glass"><b>Салазки електроніки</b>Закріпіть FC і FCHUB з двох боків на спільних отворах 30,5, на «язику» — O4 Air Unit і GNSS, а також приймач і датчик тиску. Проведіть CAN-джгут і трубки ПВД.</li>
+    <li class="glass"><b>Ніс і камера</b>Вклейте вікно з PC 1 мм. Закріпіть камеру O4 Pro двома гвинтами M2 крізь стінку, трубку Прандтля — у фіксатор пілончика. Коаксіальний кабель камери (130 мм) з'єднайте з Air Unit.</li>
+    <li class="glass"><b>Перевірка</b>Надіньте ніс на байонет і застопоріть. Знайдіть центр мас підвісом: він має бути помітно попереду пілонів. Перший політ — висіння на прив'язі зі стартового столу.</li>
+  </ol>
+</div></section>
+
+<section class="sec" id="review"><div class="wrap">
+  <div class="sh"><span class="n">08</span><h2 class="display">Ревю v3: що закрито і що лишилось</h2>
+    <p>v3 закрила головні проблеми v2: розміри відсіку АКБ, кріплення моторів, камеру і стартовий стіл. Перевірки CAD: 8 деталей, кожна — одне суцільне тіло; жодних перетинів між деталями і з макетами компонентів; усі STL герметичні.</p></div>
+  <div class="grid2" id="risks"></div>
+  <div class="danger glass" style="margin-top:14px">
+    <h3 style="margin-bottom:8px">Безпека</h3>
+    <p>Апарат масою ~2,5 кг на 500+ км/год несе понад 30 кДж енергії. Це більше, ніж у кулі великого калібру, і без шансів для людини на шляху. Літайте лише на дозволених полігонах, далеко від людей і з дотриманням правил для БПЛА. Перші польоти — без гвинтів на стенді, потім висіння на прив'язі. На швидкість виходьте лише після перевірки флатеру й тяги.</p>
+    <p style="margin:0">Це реконструкція за відео, а не файли автора. Профіль пілонів, розміщення моторів і гвинти підібрано так, щоб усе збиралося. Міцність на 160 м/с не підтверджено.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="files"><div class="wrap">
+  <div class="sh"><span class="n">09</span><h2 class="display">Файли</h2>
+    <p>Модель параметрична (CadQuery): розміри АКБ, плат, гвинтів і винос моторів змінюються на початку <code>drone.py</code>, після чого всі деталі перебудовуються.</p></div>
+  <div class="files">
+    <a class="glass" href="speed-drone-v3.zip" download><b>speed-drone-v3.zip</b><small>4 МБ: 8 STL, макети компонентів, STEP деталей і збірки, drone.py, README, REVIEW</small></a>
+    <a class="glass" href="files/drone.py" download><b>drone.py</b><small>Параметричне джерело CAD</small></a>
+    <a class="glass" href="files/README.md" download><b>README.md</b><small>Склад, друк, покупні компоненти, збирання</small></a>
+    <a class="glass" href="files/REVIEW.md" download><b>REVIEW.md</b><small>Повний інженерний розбір</small></a>
+  </div>
+  <h3 style="margin:30px 0 10px">Джерела</h3>
+  <ol class="src">
+    <li>Оригінал: ролик gopcb на YouTube (Shorts tn8SF6hCMLs) — 520 мм, 2,6 кг, PA6-CF, 5 власних плат</li>
+    <li><a href="https://newatlas.com/drones/luke-mike-bell-peregreen-v4-guinness-speed">Peregreen V4, 657,59 км/год — New Atlas</a></li>
+    <li><a href="https://www.tomshardware.com/3d-printing/fully-3d-printed-drone-capable-of-flying-at-408-mph-is-the-fastest-in-the-world-father-son-duo-reclaim-guinness-world-record-title-with-diy-quadcopter">Рекорд друкованого дрона — Tom's Hardware</a></li>
+    <li><a href="https://www.getfpv.com/motors/mini-quad-motors/t-motor-velox-v3115-motor-400kv-640kv-900kv.html">T-Motor Velox V3115</a></li>
+    <li><a href="https://www.getfpv.com/apd-f-series-120f3-x-v2-120a-12s-50v-blheli-32-esc.html">APD 120F3[X] V2</a></li>
+    <li><a href="https://www.mateksys.com/downloads/Manual/FCHUB-12S-V2_Manual.pdf">Matek FCHUB-12S V2 — інструкція</a></li>
+    <li><a href="https://www.mateksys.com/?p=7837">Matek H743-SLIM V3 (знято з виробництва)</a></li>
+    <li><a href="https://www.mateksys.com/?p=12541">Matek M9N-G4-3100</a></li>
+    <li><a href="https://www.getfpv.com/matek-digital-airspeed-sensor-aspd-4525.html">Matek ASPD-4525 (1 psi)</a></li>
+    <li>DJI O4 Air Unit Pro — паспортні дані виробника (габарит і маса модуля камери)</li>
+    <li><a href="https://ardupilot.org/plane/docs/guide-tailsitter.html">ArduPilot: tailsitter</a></li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">Андрій Павловський · реконструкція і CAD · <a href="https://pavlovskyi-andrii.github.io/">pavlovskyi-andrii.github.io</a></div></footer>
+<div id="tip" role="tooltip"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
